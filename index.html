@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sổ hiện trường</title>
+<meta name="theme-color" content="#121211">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Sổ hiện trường">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>@font-face{font-family:"Hanken Grotesk";font-weight:400;font-display:swap;src:url(fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hanken Grotesk";font-weight:400;font-display:swap;src:url(fonts/hanken-grotesk-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Hanken Grotesk";font-weight:400;font-display:swap;src:url(fonts/hanken-grotesk-vietnamese-400-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Hanken Grotesk";font-weight:500;font-display:swap;src:url(fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hanken Grotesk";font-weight:500;font-display:swap;src:url(fonts/hanken-grotesk-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Hanken Grotesk";font-weight:500;font-display:swap;src:url(fonts/hanken-grotesk-vietnamese-500-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Hanken Grotesk";font-weight:600;font-display:swap;src:url(fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hanken Grotesk";font-weight:600;font-display:swap;src:url(fonts/hanken-grotesk-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Hanken Grotesk";font-weight:600;font-display:swap;src:url(fonts/hanken-grotesk-vietnamese-600-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Hanken Grotesk";font-weight:700;font-display:swap;src:url(fonts/hanken-grotesk-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hanken Grotesk";font-weight:700;font-display:swap;src:url(fonts/hanken-grotesk-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Hanken Grotesk";font-weight:700;font-display:swap;src:url(fonts/hanken-grotesk-vietnamese-700-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Tinos";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Tinos-Regular.ttf) format("truetype")}
+@font-face{font-family:"Tinos";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Tinos-Bold.ttf) format("truetype")}
+@font-face{font-family:"Tinos";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/Tinos-Italic.ttf) format("truetype")}
+@font-face{font-family:"Tinos";font-weight:700;font-style:italic;font-display:swap;src:url(fonts/Tinos-BoldItalic.ttf) format("truetype")}
+.top{padding-top:max(8px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+body{padding-bottom:env(safe-area-inset-bottom)}
+#lov{z-index:80}
+.upd{background:var(--y);color:#121211;padding:8px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px}
+.upd button{min-height:36px;background:#121211;color:#fff;border-color:#121211}
+#dataBtn,#instBtn{margin-left:0}
+#instBtn{background:var(--y);color:#121211;border-color:var(--y);font-weight:700}
+@media(max-width:900px){.top .brand{order:0}#instBtn{order:1;margin-left:auto}#dataBtn{order:2}#instBtn:not([hidden])+#dataBtn{margin-left:0}#dataBtn{margin-left:auto}#proj{order:3}#projSet{order:4}.tabs{order:5}}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#121211,#f1f1ec);--mute:light-dark(#5b5b56,#a9a9a3);--pl:light-dark(#d8d8d4,#2c2c2a);--card:light-dark(#f3f3f0,#232321);--ln:light-dark(#cfcfca,#3c3c39);--y:#ffe600;--bar:#121211;--barInk:#f1f1ec;--red:#d6312b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 14px;border:1px solid var(--ln);background:var(--bg);border-radius:6px}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #1f6fd1;outline-offset:1px}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{min-height:44px;font-size:16px;border:1px solid var(--ln);background:var(--bg);border-radius:6px;padding:8px 10px;width:100%}
+textarea{resize:vertical;line-height:1.45}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+label.ck{flex-direction:row;align-items:center;gap:8px;font-weight:500;min-height:44px}
+label.ck input{width:20px;min-height:20px;height:20px}
+.pri{background:var(--y);color:#121211;border-color:var(--y);font-weight:700}
+.pri:hover{border-color:#121211}
+.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 50%,transparent)}
+.link{border:0;background:none;padding:0 4px;min-height:32px;text-decoration:underline;color:inherit;font-size:14px}
+.muted{color:var(--mute);font-size:14px}
+h1,h2,h3{line-height:1.1;margin:0}
+.top{background:var(--bar);color:var(--barInk);display:flex;align-items:center;gap:10px 14px;padding:8px 16px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.top .brand{font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px;white-space:nowrap;margin-right:4px}
+.top .brand i{width:16px;height:16px;background:var(--y);display:inline-block;transform:rotate(45deg)}
+.top select{background:#232321;color:var(--barInk);border-color:#3c3c39;max-width:340px;flex:1 1 200px;width:auto}
+.top button{background:transparent;color:var(--barInk);border-color:#3c3c39}
+.top button:hover{border-color:var(--barInk)}
+.tabs{display:flex;gap:4px;margin-left:auto}
+.tabs button{border:0;border-radius:0;border-bottom:3px solid transparent;font-weight:600}
+.tabs button[aria-current=true]{border-bottom-color:var(--y)}
+.note{padding:10px 16px;background:var(--card);border-bottom:1px solid var(--ln);font-size:14px}
+main{max-width:1600px;margin:0 auto}
+[hidden]{display:none!important}
+/* plan view */
+.pbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--ln)}
+.pbar select{flex:1 1 220px;width:auto;max-width:420px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:36px;padding:0 10px;border-radius:999px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip b{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=false]{opacity:.5;text-decoration:line-through}
+.pwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:calc(100dvh - 132px);min-height:480px}
+.stage{position:relative;overflow:hidden;background:var(--pl);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.stage.adding{cursor:crosshair}
+.board{position:absolute;left:0;top:0;transform-origin:0 0;--inv:1}
+.board img{display:block;width:100%;height:100%;pointer-events:none;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.18)}
+#pins{position:absolute;inset:0}
+.pin{position:absolute;width:30px;height:30px;min-height:0;padding:0;border-radius:50% 50% 50% 0;background:var(--c);color:#fff;border:2px solid #fff;font-size:13px;font-weight:700;transform:translate(-2px,-28px) scale(var(--inv));transform-origin:2px 28px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.45);cursor:pointer}
+.pin span{display:block;line-height:1}
+.pin.late{outline:3px solid var(--red);outline-offset:1px}
+.pin.hl{border-color:var(--y);border-width:4px;z-index:2}
+.pinbtn{position:absolute;left:12px;top:12px;z-index:3;font-weight:700;background:var(--y);color:#121211;border-color:#121211;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.stage.adding .pinbtn{background:#121211;color:var(--y)}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.zoom button{background:var(--bg);box-shadow:0 1px 6px rgba(0,0,0,.2);min-width:44px;font-weight:700}
+.hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#121211;color:#fff;padding:8px 12px;border-radius:6px;font-size:14px;z-index:3;max-width:calc(100% - 200px)}
+.hint:empty{display:none}
+.side{border-left:1px solid var(--ln);overflow:auto;padding:12px}
+.side h3{font-size:15px;margin:4px 0 8px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--ln);cursor:pointer;background:none;border-radius:0;border-left:0;border-right:0;border-top:0;text-align:left;width:100%;min-height:56px}
+.row:hover{background:var(--card)}
+.num{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.rt{font-weight:600;line-height:1.3}
+.rm{font-size:13px;color:var(--mute);line-height:1.35}
+.badge{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid var(--c);color:var(--ink);white-space:nowrap;display:inline-flex;gap:5px;align-items:center}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.late-t{color:var(--red);font-weight:700}
+.empty{padding:40px 20px;text-align:center;color:var(--mute)}
+/* list */
+.lhead{padding:14px 16px;border-bottom:1px solid var(--ln);display:grid;gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.kpi{border:1px solid var(--ln);border-radius:8px;padding:10px 12px;text-align:left;min-height:72px;display:flex;flex-direction:column;justify-content:space-between}
+.kpi strong{font-size:28px;line-height:1}
+.kpi span{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.kpi span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,transparent)}
+.kpi.late strong{color:var(--red)}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto minmax(0,1fr);gap:8px;align-items:center}
+.bulk{position:sticky;top:60px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--y);color:#121211}
+.bulk select,.bulk button{width:auto;background:#fff;color:#121211;border-color:#121211}
+.lbody{padding:0 16px 40px}
+.lrow{display:grid;grid-template-columns:28px 34px minmax(0,1fr) 120px 150px;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--ln)}
+.lrow input{width:22px;height:22px;min-height:22px}
+.lrow .open{all:unset;cursor:pointer;display:block}
+.lrow .open:focus-visible{outline:3px solid #1f6fd1}
+.lth{font-size:13px;color:var(--mute);font-weight:600}
+/* report */
+.rep{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:0;min-height:calc(100dvh - 60px)}
+.rform{padding:16px;border-right:1px solid var(--ln);display:grid;gap:12px;align-content:start}
+.rform h2{font-size:24px}
+.rform fieldset{border:1px solid var(--ln);border-radius:8px;padding:10px 12px;display:grid;gap:4px}
+.rform legend{font-size:14px;font-weight:700;padding:0 4px}
+.rout{padding:16px;background:var(--pl);display:grid;gap:16px;align-content:start;justify-items:center}
+.rout canvas{width:100%;max-width:820px;height:auto;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.2)}
+.ract{display:flex;gap:8px;flex-wrap:wrap}
+/* empty / welcome */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:calc(100dvh - 60px)}
+.hero .l{padding:48px 32px;display:grid;gap:18px;align-content:center}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05}
+.hero .r{background:var(--pl);display:flex;align-items:center;justify-content:center;padding:24px}
+.hero svg{width:100%;max-width:560px;height:auto}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.steps li b{width:28px;height:28px;background:#121211;color:var(--y);display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:14px}
+/* dialogs */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;justify-content:center;align-items:center;padding:16px}
+.ov.top{z-index:70}
+.dlg{background:var(--bg);color:var(--ink);border-radius:10px;width:min(620px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.dlg.sm{width:min(440px,100%)}
+.dlg.drawer{position:fixed;right:0;top:0;bottom:0;max-height:none;height:100dvh;width:min(480px,100%);border-radius:0}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--ln)}
+.dh h2{font-size:22px}
+.x{border:0;font-size:28px;line-height:1;padding:0 10px}
+.db{padding:14px 16px;overflow:auto;display:grid;gap:12px;align-content:start;flex:1}
+.df{padding:12px 16px;border-top:1px solid var(--ln);display:flex;gap:8px;flex-wrap:wrap}
+.df .danger{margin-left:auto}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lbl{font-size:14px;font-weight:600;margin-bottom:-6px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg button{font-size:13px;padding:0 6px;line-height:1.15;border-left:5px solid var(--c)}
+.seg button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c);font-weight:700}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.ph{position:relative;padding:0;aspect-ratio:1;overflow:hidden;border-radius:6px;background:var(--card)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .rm{position:absolute;right:2px;top:2px;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;border:0;font-size:16px}
+.addph{border-style:dashed;aspect-ratio:1;font-size:14px;font-weight:600}
+.cm{display:grid;gap:8px}
+.cm div{background:var(--card);border-radius:8px;padding:8px 10px;font-size:14px}
+.cm small{display:block;color:var(--mute);font-size:12px}
+.cmf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+details summary{cursor:pointer;font-size:14px;font-weight:600;min-height:32px}
+.log{font-size:13px;color:var(--mute);display:grid;gap:4px;margin-top:6px}
+.plist{display:grid;gap:8px}
+.plist .pi{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:8px;align-items:end}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;max-height:300px;overflow:auto}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:80;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:12px}
+.lb img{max-width:100%;max-height:calc(100dvh - 90px);object-fit:contain}
+.lb .lbb{display:flex;gap:8px}
+.lb button{background:#232321;color:#fff;border-color:#555}
+.busy{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;display:flex;align-items:center;justify-content:center}
+.busy>div{background:var(--bg);padding:20px 24px;border-radius:10px;display:flex;gap:14px;align-items:center;max-width:90vw}
+.spin{width:24px;height:24px;border:3px solid var(--ln);border-top-color:#121211;border-radius:50%;animation:sp 1s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(150%);background:#121211;color:#fff;padding:10px 16px;border-radius:8px;z-index:95;transition:transform .2s;max-width:90vw;font-size:15px}
+.toast.on{transform:translateX(-50%)}
+.toast.err{background:var(--red)}
+.mob{display:none}
+@media(max-width:900px){
+ .pwrap{grid-template-columns:minmax(0,1fr);height:calc(100dvh - 170px)}
+ .side{display:none}
+ .mob{display:inline-flex}
+ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filters #q{grid-column:1/-1}
+ .rep{grid-template-columns:minmax(0,1fr)}
+ .rform{border-right:0;border-bottom:1px solid var(--ln)}
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .hero .l{padding:28px 18px}
+ .tabs{margin-left:0;width:100%}
+ .tabs button{flex:1}
+ .top select{max-width:none}
+ .bulk{top:112px}
+ .lrow{grid-template-columns:26px 32px minmax(0,1fr);row-gap:4px}
+ .lrow .c4,.lrow .c5{grid-column:3}
+ .lth{display:none}
+ .hint{max-width:calc(100% - 24px);top:66px}
+}
+@media(max-width:520px){.g2{grid-template-columns:minmax(0,1fr)}.seg{grid-template-columns:repeat(2,minmax(0,1fr))}.top .brand{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.toast{transition:none}}
+.camgo{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}
+.camgo button{min-height:64px;font-size:16px;font-weight:700}
+.camgo .pri{display:flex;align-items:center;justify-content:center;gap:8px}
+.addph.cam{background:var(--y);color:#121211;border-style:solid;border-color:#121211}
+.pin em{display:none;position:absolute;left:30px;top:1px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;background:#fff;color:#121211;border:1px solid #121211;border-radius:4px;padding:1px 5px;font-size:12px;font-style:normal;font-weight:600;line-height:1.3;pointer-events:none}
+.board.lbl .pin em{display:block}
+.radios{display:flex;gap:6px;flex-wrap:wrap}
+.radios label{flex-direction:row;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--ln);border-radius:6px;font-size:14px;font-weight:500}
+.radios input{width:auto;min-height:0;margin:0}
+.top .dlg button{background:var(--bg);color:var(--ink);border-color:var(--ln)}
+.top .dlg .pri{background:var(--y);color:#121211;border-color:var(--y)}
+.top .dlg .danger{color:var(--red)}
+.top .dlg select{background:var(--bg);color:var(--ink);border-color:var(--ln);max-width:none;width:100%}
+.pvw canvas{display:block;max-width:100%;height:auto;margin:0 auto 14px;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.18)}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><i></i>Sổ hiện trường</div>
+ <select id="proj" aria-label="Chọn dự án" hidden></select>
+ <button id="projSet" hidden>Thiết lập dự án</button>
+ <button id="instBtn" type="button" hidden>Cài ứng dụng</button>
+ <button id="dataBtn" type="button" title="Sao lưu, khôi phục, hướng dẫn">Dữ liệu</button>
+ <nav class="tabs" id="tabs" hidden>
+  <button data-t="plan">Bản vẽ</button><button data-t="list">Danh sách</button><button data-t="rep">Biên bản</button>
+ </nav>
+</header>
+<div id="updBar" class="upd" hidden>Đã có bản cập nhật của ứng dụng.<button type="button" onclick="location.reload()">Mở bản mới</button></div>
+<div id="note" class="note" hidden></div>
+<main>
+ <section id="vEmpty"><div class="empty">Đang tải dữ liệu…</div></section>
+ <section id="vPlan" hidden></section>
+ <section id="vList" hidden></section>
+ <section id="vRep" hidden></section>
+</main>
+<div id="ov" class="ov" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+<div id="ov2" class="ov top" hidden><div class="dlg sm" id="dlg2" role="dialog" aria-modal="true"></div></div>
+<div id="lb" class="lb" hidden></div>
+<div id="busy" class="busy" hidden><div><span class="spin"></span><p id="busyT" style="margin:0"></p></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fPlan" accept="application/pdf,.pdf,image/*" multiple hidden>
+<input type="file" id="fPhoto" accept="image/*" multiple hidden>
+<input type="file" id="fCam" accept="image/*" capture="environment" hidden>
+<script src="local.js"></script>
+<script src="export.js"></script>
+<script>
+{
+const W = window;
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('sht:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('sht:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const fmtD = s => (typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s)) ? s.split('-').reverse().join('/') : '';
+const fmtT = ms => { const d = new Date(+ms || 0); return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const ST = [
+  {k:'new', t:'Mới', c:'#d6312b'},
+  {k:'doing', t:'Đang khắc phục', c:'#c97800'},
+  {k:'check', t:'Chờ kiểm tra', c:'#1f6fd1'},
+  {k:'closed', t:'Đã đóng', c:'#2e8b4a'}
+];
+const stc = k => (ST.find(s => s.k === k) || ST[0]).c;
+const stt = k => (ST.find(s => s.k === k) || ST[0]).t;
+const PR = [{k:1, t:'Thấp'}, {k:2, t:'Trung bình'}, {k:3, t:'Cao'}, {k:4, t:'Khẩn'}];
+const prt = k => (PR.find(p => p.k === +k) || PR[1]).t;
+const DEF_CATS = ['Kết cấu', 'Kiến trúc – hoàn thiện', 'Cấp nước', 'Thoát nước mưa, nước thải', 'Điện – chiếu sáng', 'Giao thông – san nền', 'Cây xanh – cảnh quan', 'An toàn lao động', 'Vệ sinh môi trường', 'Khác'];
+const DEF_UNITS = ['Nhà thầu thi công', 'Tư vấn giám sát', 'Tư vấn thiết kế', 'Ban QLDA (Chủ đầu tư)'];
+const MAXPX = 4096;
+const DSP = Object.assign({ps: 1, lbl: false}, LS.get('disp', {}));
+const blobUrl = id => W.__shtBlob(id);
+const strArr = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim()) : [];
+
+const S = {
+  db: null, user: null, assets: null, dl: null, me: '', ro: false, phase: 'loading', err: '',
+  projects: [], pid: LS.get('pid', null), plans: [], obs: [], planId: LS.get('plan', null),
+  tab: LS.get('tab', 'plan'), addMode: false, moveId: null, hl: null,
+  fst: new Set(LS.get('fst', ['new', 'doing', 'check', 'closed'])), q: '', fu: '', fc: '', fp: '', fo: false, sort: 'no',
+  sel: new Set(), names: {}, unsub: [], planKey: '', repPid: null, plansReady: false, obsReady: false
+};
+if (!['plan', 'list', 'rep'].includes(S.tab)) S.tab = 'plan';
+
+const proj = () => S.projects.find(p => p.id === S.pid) || null;
+const plan = () => S.plans.find(p => p.id === S.planId) || null;
+const planName = id => (S.plans.find(p => p.id === id) || {}).name || '—';
+const overdue = o => !!(o.due && o.status !== 'closed' && fmtD(o.due) && o.due < today());
+const cats = () => { const p = proj(); const a = strArr(p && p.cats); return a.length ? a : DEF_CATS; };
+const units = () => { const p = proj(); const a = strArr(p && p.units); return a.length ? a : DEF_UNITS; };
+
+/* ---------- small UI helpers ---------- */
+let toastT = 0;
+function toast(msg, kind) {
+  const t = $('#toast'); t.textContent = msg; t.className = 'toast on' + (kind === 'err' ? ' err' : '');
+  clearTimeout(toastT); toastT = setTimeout(() => { t.className = 'toast' + (kind === 'err' ? ' err' : ''); }, kind === 'err' ? 5000 : 2600);
+}
+function busy(text) { $('#busy').hidden = !text; $('#busyT').textContent = text || ''; }
+function opts(list, val, ph) {
+  const a = [...list]; if (val && !a.includes(val)) a.unshift(val);
+  return (ph != null ? `<option value="">${esc(ph)}</option>` : '') + a.map(x => `<option value="${esc(x)}"${x === val ? ' selected' : ''}>${esc(x)}</option>`).join('');
+}
+function mk(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function toBlob(c, type, q) { return new Promise((ok, no) => { try { c.toBlob(b => b ? ok(b) : no(new Error('toBlob')), type, q); } catch (e) { no(e); } }); }
+function loadScript(src) {
+  return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('Không tải được thư viện xử lý PDF')); document.head.appendChild(s); });
+}
+async function decode(b) {
+  if (W.createImageBitmap) { try { return await createImageBitmap(b); } catch (e) {} }
+  return await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Không đọc được ảnh')); i.src = URL.createObjectURL(b); });
+}
+const dims = im => ({w: im.naturalWidth || im.width, h: im.naturalHeight || im.height});
+
+/* second-layer dialogs: confirm / prompt-like */
+function ask(msg, ok = 'Đồng ý', danger = false) {
+  return new Promise(res => {
+    const d = $('#dlg2');
+    d.innerHTML = `<div class="db"><p style="margin:0">${esc(msg)}</p></div><div class="df"><button class="${danger ? 'danger' : 'pri'}" data-r="1">${esc(ok)}</button><button data-r="0">Thôi</button></div>`;
+    $('#ov2').hidden = false;
+    d.querySelector('[data-r="1"]').focus();
+    d.onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; $('#ov2').hidden = true; d.onclick = null; res(b.dataset.r === '1'); };
+  });
+}
+function closeDlg() { $('#ov').hidden = true; $('#dlg').innerHTML = ''; $('#dlg').className = 'dlg'; }
+
+/* ---------- boot ---------- */
+const use = n => (W.claude && typeof W.claude.use === 'function') ? W.claude.use(n).catch(() => null) : Promise.resolve(null);
+let loadT = setTimeout(() => { if (S.phase === 'loading') { S.phase = 'slow'; render(); } }, 10000);
+
+(async () => {
+  const [db, user] = await Promise.all([use('db'), use('user')]);
+  S.db = db; S.user = user;
+  if (!db) { S.phase = 'nodb'; clearTimeout(loadT); render(); return; }
+  if (user) {
+    try { S.me = (await user.id()) || ''; } catch (e) {}
+    try { const w = await user.can('data.write'); if (w === false) S.ro = true; } catch (e) {}
+  }
+  db.collection('projects').onSnapshot(snap => {
+    S.projects = snap.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (+a.createdAt || 0) - (+b.createdAt || 0));
+    if (!snap.metadata.fromCache || snap.size) { S.phase = 'ready'; clearTimeout(loadT); }
+    if (!S.projects.some(p => p.id === S.pid)) setProject(S.projects[0] ? S.projects[0].id : null);
+    else if (!S.unsub.length) setProject(S.pid);
+    else render();
+  }, e => { S.phase = 'error'; S.err = e && e.message || ''; clearTimeout(loadT); render(); });
+})();
+use('assets').then(a => { S.assets = a; render(); });
+use('downloads').then(d => { S.dl = d; if (S.tab === 'rep') renderRepButtons(); });
+
+function setProject(id) {
+  S.unsub.forEach(u => { try { u(); } catch (e) {} }); S.unsub = [];
+  S.pid = id; LS.set('pid', id); S.plans = []; S.obs = []; S.sel.clear(); S.planKey = ''; S.plansReady = false; S.obsReady = false;
+  S.fp = ''; S.fu = ''; S.fc = ''; S.q = '';
+  if (id && S.db) {
+    S.unsub.push(S.db.collection('plans').where('projectId', '==', id).onSnapshot(snap => {
+      S.plans = snap.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (+a.order || 0) - (+b.order || 0));
+      if (!snap.metadata.fromCache) S.plansReady = true;
+      if (!S.plans.some(p => p.id === S.planId)) { S.planId = S.plans[0] ? S.plans[0].id : null; LS.set('plan', S.planId); }
+      render();
+    }, e => toast('Không đọc được bản vẽ: ' + (e && e.message || ''), 'err')));
+    S.unsub.push(S.db.collection('obs').where('projectId', '==', id).onSnapshot(snap => {
+      S.obs = snap.docs.map(d => ({id: d.id, ...d.data()}));
+      if (!snap.metadata.fromCache) S.obsReady = true;
+      for (const id2 of [...S.sel]) if (!S.obs.some(o => o.id === id2)) S.sel.delete(id2);
+      render();
+      if (E && E.d.id && !$('#ov').hidden) refreshEditorLive();
+    }, e => toast('Không đọc được danh sách quan sát: ' + (e && e.message || ''), 'err')));
+  }
+  render();
+}
+
+/* ---------- render dispatcher ---------- */
+function render() {
+  const p = proj();
+  const sel = $('#proj');
+  const showApp = S.phase !== 'nodb' && !!p;
+  sel.hidden = !S.projects.length; $('#projSet').hidden = !p || S.ro; $('#tabs').hidden = !showApp;
+  sel.innerHTML = S.projects.map(x => `<option value="${esc(x.id)}"${x.id === S.pid ? ' selected' : ''}>${esc(x.name || 'Dự án chưa đặt tên')}</option>`).join('') + (S.ro ? '' : '<option value="__new">+ Tạo dự án mới…</option>');
+  for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-current', String(b.dataset.t === S.tab));
+  const note = $('#note');
+  const notes = [];
+  if (S.ro) notes.push('Bạn đang xem ở chế độ chỉ đọc. Chủ sở hữu có thể cấp quyền Contributor hoặc Editor để bạn ghi nhận và cập nhật.');
+  if (showApp && !S.ro && S.assets === null && S.db) notes.push('Tài khoản này chưa tải được bản vẽ, ảnh lên trang. Chủ sở hữu hoặc Editor tải bản vẽ; Contributor tải được ảnh hiện trường.');
+  if (S.phase === 'slow') notes.push('Đang mở kho dữ liệu trên máy…');
+  note.hidden = !notes.length; note.textContent = notes.join(' ');
+  for (const v of ['vEmpty', 'vPlan', 'vList', 'vRep']) $('#' + v).hidden = true;
+  if (!showApp) { renderEmpty(); return; }
+  if (S.tab === 'plan') renderPlan();
+  else if (S.tab === 'list') renderList();
+  else renderRep();
+}
+
+function renderEmpty() {
+  const v = $('#vEmpty'); v.hidden = false;
+  if (S.phase === 'loading') { v.innerHTML = '<div class="empty">Đang tải dữ liệu…</div>'; return; }
+  if (S.phase === 'nodb') { v.innerHTML = '<div class="empty">Không mở được kho dữ liệu trên máy. Trình duyệt có thể đang ở chế độ riêng tư hoặc đã chặn lưu dữ liệu; hãy mở bằng Safari hoặc Chrome thường, hoặc mở ứng dụng đã cài.</div>'; return; }
+  if (S.phase === 'error') { v.innerHTML = `<div class="empty">Không đọc được dữ liệu. ${esc(S.err)}</div>`; return; }
+  v.innerHTML = `<div class="hero"><div class="l">
+    <h1>Ghi nhận tồn tại ngay trên bản vẽ, xuất biên bản tại công trường</h1>
+    <ol class="steps">
+     <li><b>1</b><span>Tạo dự án, khai báo chủ đầu tư, nhà thầu, tư vấn giám sát.</span></li>
+     <li><b>2</b><span>Tải bản vẽ PDF hoặc ảnh mặt bằng.</span></li>
+     <li><b>3</b><span>Ghim quan sát lên vị trí, chụp ảnh, giao đơn vị và hạn xử lý.</span></li>
+     <li><b>4</b><span>Theo dõi trạng thái, xuất biên bản kiểm tra PDF, Word có sơ đồ vị trí. Dùng được cả khi mất mạng.</span></li>
+    </ol>
+    <div>${S.ro ? '<p class="muted">Chưa có dự án nào. Người có quyền ghi sẽ tạo dự án.</p>' : '<button class="pri" id="newProj">Tạo dự án đầu tiên</button>'}</div>
+   </div><div class="r">${heroSvg()}</div></div>`;
+}
+function heroSvg() {
+  return `<svg viewBox="0 0 560 420" role="img" aria-label="Bản vẽ mặt bằng có các ghim quan sát đánh số">
+  <rect x="20" y="20" width="520" height="380" fill="#fff" stroke="#121211" stroke-width="2"/>
+  <path d="M20 210 H540 M280 20 V400" stroke="#121211" stroke-width="22" stroke-opacity=".12"/>
+  <path d="M20 210 H540 M280 20 V400" stroke="#121211" stroke-width="1.5" stroke-dasharray="10 8"/>
+  <g fill="none" stroke="#121211" stroke-width="2"><rect x="50" y="50" width="190" height="130"/><rect x="320" y="50" width="190" height="130"/><rect x="50" y="240" width="190" height="130"/><rect x="320" y="240" width="190" height="130"/></g>
+  <g fill="none" stroke="#121211" stroke-width="1"><path d="M50 115 H240 M145 50 V180 M320 115 H510 M415 50 V180 M50 305 H240 M145 240 V370 M320 305 H510 M415 240 V370"/></g>
+  <g font-family="Hanken Grotesk,Arial" font-size="13" fill="#5b5b56"><text x="58" y="70">Lô A1</text><text x="328" y="70">Lô A2</text><text x="58" y="260">Lô B1</text><text x="328" y="260">Lô B2</text></g>
+  ${[[190,205,'#d6312b',1],[300,140,'#c97800',2],[420,290,'#1f6fd1',3],[120,330,'#2e8b4a',4],[470,215,'#d6312b',5]].map(([x,y,c,n]) => `<g transform="translate(${x} ${y})"><path d="M0 0 L0 -26 A13 13 0 1 1 26 -26 A13 13 0 0 1 0 0 Z" transform="rotate(-45)" fill="${c}" stroke="#fff" stroke-width="2"/><text x="0" y="-19" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-weight="700" font-size="13" fill="#fff" transform="rotate(0)">${n}</text></g>`).join('')}
+  <rect x="20" y="20" width="12" height="380" fill="#ffe600"/>
+  </svg>`;
+}
+
+/* ---------- shared filtering ---------- */
+function filtered(opt = {}) {
+  const q = S.q.trim().toLowerCase();
+  return S.obs.filter(o => S.fst.has(o.status || 'new')
+    && (!S.fu || o.unit === S.fu) && (!S.fc || o.cat === S.fc)
+    && (opt.ignorePlan || !S.fp || o.planId === S.fp)
+    && (!S.fo || overdue(o))
+    && (!q || ('#' + o.no + ' ' + (o.title || '') + ' ' + (o.desc || '') + ' ' + (o.unit || '') + ' ' + (o.cat || '')).toLowerCase().includes(q)));
+}
+function chipsHtml() {
+  return ST.map(s => `<button class="chip" data-st="${s.k}" aria-pressed="${S.fst.has(s.k)}" style="--c:${s.c}"><b></b>${s.t}</button>`).join('');
+}
+function toggleSt(k) {
+  if (S.fst.has(k)) S.fst.delete(k); else S.fst.add(k);
+  if (!S.fst.size) ST.forEach(s => S.fst.add(s.k));
+  LS.set('fst', [...S.fst]); render();
+}
+
+/* ---------- plan view ---------- */
+const V = {s: 1, tx: 0, ty: 0};
+function renderPlan() {
+  const v = $('#vPlan'); v.hidden = false;
+  const pl = plan();
+  const key = S.pid + '|' + S.plans.map(p => p.id + ':' + p.name + ':' + p.assetId + ':' + (p.zone || '') + ':' + (p.paper || '')).join(',') + '|' + S.planId + '|' + !!S.assets + S.ro;
+  if (key !== S.planKey || !v.firstChild) {
+    S.planKey = key;
+    if (!S.plans.length) {
+      v.innerHTML = `<div class="empty"><h2 style="color:var(--ink);margin-bottom:10px">Dự án chưa có bản vẽ</h2><p>Tải bản vẽ PDF (mỗi trang thành một bản vẽ) hoặc ảnh mặt bằng. Khi tải, chọn hạng mục và khổ giấy A4 hoặc A3; mỗi hạng mục có thể có nhiều bản vẽ.</p>${S.assets && !S.ro ? '<button class="pri" data-a="addPlan">Tải bản vẽ lên</button>' : (S.plansReady ? '<p>Tài khoản này chưa có quyền tải bản vẽ.</p>' : '<p>Đang tải…</p>')}</div>`;
+      return;
+    }
+    v.innerHTML = `<div class="pbar">
+      <select id="planSel" aria-label="Chọn bản vẽ">${planOpts()}</select>
+      ${S.assets && !S.ro ? '<button data-a="addPlan">+ Bản vẽ</button>' : ''}
+      <button data-a="pDisp">Hiển thị</button><button data-a="pPrint">In bản vẽ</button>
+      <div class="chips" id="pChips"></div>
+      <button class="mob" data-a="toList" id="mobCount"></button>
+     </div>
+     <div class="pwrap">
+      <div class="stage" id="stage">
+       <div class="board" id="board"><img id="pimg" alt="${esc(pl ? pl.name : '')}" draggable="false"><div id="pins"></div></div>
+       ${S.ro ? '' : '<button class="pinbtn" id="pinBtn" data-a="pinMode">+ Ghim quan sát</button>'}
+       <div class="zoom"><button data-z="in" aria-label="Phóng to">+</button><button data-z="out" aria-label="Thu nhỏ">−</button><button data-z="fit" aria-label="Vừa khung">⤢</button></div>
+       <div class="hint" id="hint"></div>
+      </div>
+      <aside class="side" id="side"></aside>
+     </div>`;
+    setupStage();
+    if (pl) {
+      const img = $('#pimg'); const b = $('#board');
+      b.style.width = (+pl.w || 1000) + 'px'; b.style.height = (+pl.h || 700) + 'px';
+      img.src = blobUrl(pl.assetId);
+      requestAnimationFrame(() => { fit(); if (S.hl) centerOn(S.hl); });
+    }
+  }
+  if (!$('#pChips')) return;
+  $('#pChips').innerHTML = chipsHtml();
+  renderPins(); renderSide(); updAddUi();
+}
+function planObs() { return filtered({ignorePlan: true}).filter(o => o.planId === S.planId).sort((a, b) => (+a.no || 0) - (+b.no || 0)); }
+function renderPins() {
+  const lay = $('#pins'); if (!lay) return;
+  lay.innerHTML = planObs().map(o => {
+    const x = Math.min(1, Math.max(0, +o.x || 0)) * 100, y = Math.min(1, Math.max(0, +o.y || 0)) * 100;
+    return `<button class="pin${overdue(o) ? ' late' : ''}${o.id === S.hl ? ' hl' : ''}" data-id="${esc(o.id)}" style="left:${x}%;top:${y}%;--c:${stc(o.status)}" title="${esc('#' + (+o.no || 0) + ' ' + (o.title || ''))}" aria-label="${esc('Quan sát số ' + (+o.no || 0) + ': ' + (o.title || ''))}"><span>${+o.no || 0}</span><em>${esc(o.title || '')}</em></button>`;
+  }).join('');
+}
+function rowHtml(o) {
+  return `<button class="row" data-open="${esc(o.id)}"><span class="num" style="--c:${stc(o.status)}">${+o.no || 0}</span>
+   <span><span class="rt">${esc(o.title || '(chưa có nội dung)')}</span><br><span class="rm">${esc(o.unit || 'Chưa giao')}${o.due ? ' · hạn ' + esc(fmtD(o.due)) : ''}${o.done ? ' · xử lý ' + esc(fmtD(o.done)) : ''}</span></span>
+   <span class="badge" style="--c:${stc(o.status)}">${overdue(o) ? '<span class="late-t">Quá hạn</span>' : esc(stt(o.status))}</span></button>`;
+}
+function renderSide() {
+  const side = $('#side'); if (!side) return;
+  const list = planObs();
+  const late = list.filter(overdue).length;
+  side.innerHTML = `<h3>${list.length} quan sát trên bản vẽ này${late ? ` · <span class="late-t">${late} quá hạn</span>` : ''}</h3>` +
+    (list.length ? list.map(rowHtml).join('') : `<p class="muted">${S.ro ? 'Chưa có quan sát.' : 'Bấm “+ Ghim quan sát” rồi chạm vào vị trí trên bản vẽ.'}</p>`);
+  const mc = $('#mobCount'); if (mc) mc.textContent = list.length + ' quan sát';
+}
+function updAddUi() {
+  const st = $('#stage'); if (!st) return;
+  st.classList.toggle('adding', S.addMode);
+  const b = $('#pinBtn'); if (b) b.textContent = S.addMode ? 'Huỷ ghim' : '+ Ghim quan sát';
+  const mo = S.moveId && S.obs.find(o => o.id === S.moveId);
+  $('#hint').textContent = S.addMode ? (mo ? `Chạm vào vị trí mới cho ghim số ${+mo.no || 0}` : 'Chạm vào vị trí cần ghi nhận trên bản vẽ') : '';
+}
+function apply() {
+  const b = $('#board'); if (!b) return;
+  b.style.transform = `translate(${V.tx}px,${V.ty}px) scale(${V.s})`;
+  b.style.setProperty('--inv', String((+DSP.ps || 1) / V.s)); b.classList.toggle('lbl', !!DSP.lbl);
+}
+function minS() { const pl = plan(), st = $('#stage'); if (!pl || !st) return .05; return Math.min(st.clientWidth / (+pl.w || 1), st.clientHeight / (+pl.h || 1)) * .5; }
+function fit() {
+  const pl = plan(), st = $('#stage'); if (!pl || !st) return;
+  const w = +pl.w || 1000, h = +pl.h || 700, sw = st.clientWidth, sh = st.clientHeight;
+  V.s = Math.min(sw / w, sh / h) * .94 || .2; V.tx = (sw - w * V.s) / 2; V.ty = (sh - h * V.s) / 2; apply();
+}
+function zoomAt(cx, cy, f) {
+  const ns = Math.min(6, Math.max(minS(), V.s * f));
+  V.tx = cx - (cx - V.tx) * ns / V.s; V.ty = cy - (cy - V.ty) * ns / V.s; V.s = ns; apply();
+}
+function centerOn(id) {
+  const o = S.obs.find(x => x.id === id), pl = plan(), st = $('#stage'); if (!o || !pl || !st) return;
+  const fitS = Math.min(st.clientWidth / pl.w, st.clientHeight / pl.h);
+  V.s = Math.max(V.s, Math.min(6, fitS * 3));
+  V.tx = st.clientWidth / 2 - o.x * pl.w * V.s; V.ty = st.clientHeight / 2 - o.y * pl.h * V.s; apply();
+}
+function setupStage() {
+  const st = $('#stage'); if (!st) return;
+  const P = new Map(); let g = null;
+  const rect = () => st.getBoundingClientRect();
+  st.addEventListener('pointerdown', e => {
+    if (e.target.closest('.pin,.pinbtn,.zoom,button')) return;
+    try { st.setPointerCapture(e.pointerId); } catch (er) {}
+    P.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if (P.size === 1) g = {m: 'pan', x0: e.clientX, y0: e.clientY, tx: V.tx, ty: V.ty, moved: false};
+    else if (P.size === 2) {
+      const [a, b] = [...P.values()]; const r = rect();
+      g = {m: 'pinch', d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: V.s, tx: V.tx, ty: V.ty, mx: (a.x + b.x) / 2 - r.left, my: (a.y + b.y) / 2 - r.top, moved: true};
+    }
+  });
+  st.addEventListener('pointermove', e => {
+    if (!P.has(e.pointerId) || !g) return;
+    P.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if (g.m === 'pan' && P.size === 1) {
+      const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+      if (Math.hypot(dx, dy) > 7) g.moved = true;
+      if (g.moved) { S.userMoved = true; V.tx = g.tx + dx; V.ty = g.ty + dy; apply(); }
+    } else if (g.m === 'pinch' && P.size >= 2) {
+      const [a, b] = [...P.values()]; const r = rect();
+      const ns = Math.min(6, Math.max(minS(), g.s * (Math.hypot(a.x - b.x, a.y - b.y) / g.d)));
+      const bx = (g.mx - g.tx) / g.s, by = (g.my - g.ty) / g.s;
+      const mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top;
+      S.userMoved = true; V.s = ns; V.tx = mx - bx * ns; V.ty = my - by * ns; apply();
+    }
+  });
+  const end = e => {
+    if (!P.has(e.pointerId)) return;
+    P.delete(e.pointerId);
+    if (g && g.m === 'pan' && !g.moved && e.type === 'pointerup' && P.size === 0) tap(e.clientX, e.clientY);
+    if (P.size === 1) { const [a] = [...P.values()]; g = {m: 'pan', x0: a.x, y0: a.y, tx: V.tx, ty: V.ty, moved: true}; }
+    if (P.size === 0) g = null;
+  };
+  st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+  st.addEventListener('wheel', e => { e.preventDefault(); S.userMoved = true; const r = rect(); zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * (e.deltaMode === 1 ? .05 : .0018))); }, {passive: false});
+  S.userMoved = false;
+  if (W.ResizeObserver) {
+    if (!W.__shtRO) W.__shtRO = new ResizeObserver(() => { if ($('#stage') && !$('#vPlan').hidden && !S.userMoved) fit(); });
+    W.__shtRO.disconnect(); W.__shtRO.observe(st);
+  }
+}
+function tap(cx, cy) {
+  if (!S.addMode) return;
+  const pl = plan(), st = $('#stage'); if (!pl) return;
+  const r = st.getBoundingClientRect();
+  const x = ((cx - r.left - V.tx) / V.s) / (+pl.w || 1), y = ((cy - r.top - V.ty) / V.s) / (+pl.h || 1);
+  if (x < 0 || x > 1 || y < 0 || y > 1) { toast('Vị trí nằm ngoài bản vẽ'); return; }
+  if (S.moveId) {
+    const id = S.moveId; S.moveId = null; S.addMode = false; updAddUi();
+    const o = S.obs.find(q => q.id === id);
+    S.db.doc('obs/' + id).update({x, y, planId: pl.id, updatedAt: Date.now(), updatedBy: S.me, log: [...(Array.isArray(o && o.log) ? o.log : []), {at: Date.now(), by: S.me, t: 'Di chuyển vị trí ghim' + (o && o.planId !== pl.id ? ' sang bản vẽ ' + (pl.name || '') : '')}].slice(-100)})
+      .then(() => toast('Đã chuyển vị trí ghim')).catch(e => toast('Không lưu được: ' + (e && e.message || ''), 'err'));
+    return;
+  }
+  S.addMode = false; updAddUi();
+  openEditor({planId: pl.id, x, y, status: 'new', prio: 2, cat: '', unit: '', due: '', title: '', desc: '', photos: []});
+}
+
+/* ---------- list view ---------- */
+function renderList() {
+  const v = $('#vList'); v.hidden = false;
+  if (!v.firstChild || v.dataset.pid !== S.pid) {
+    v.dataset.pid = S.pid;
+    v.innerHTML = `<div class="lhead">
+      <div class="kpis" id="kpis"></div>
+      <div class="filters">
+       <input id="q" type="search" placeholder="Tìm theo số, nội dung, đơn vị…" aria-label="Tìm kiếm">
+       <select id="fp" aria-label="Lọc theo bản vẽ"></select>
+       <select id="fu" aria-label="Lọc theo đơn vị phụ trách"></select>
+       <select id="fc" aria-label="Lọc theo hạng mục"></select>
+       <label class="ck"><input type="checkbox" id="fo"> Chỉ quá hạn</label>
+       <select id="sort" aria-label="Sắp xếp"><option value="no">Số mới nhất trước</option><option value="noA">Số tăng dần</option><option value="due">Hạn xử lý gần nhất</option><option value="prio">Mức độ cao trước</option><option value="upd">Cập nhật gần đây</option></select>
+      </div>
+      <div class="chips" id="lChips"></div>
+     </div>
+     <div class="bulk" id="bulk" hidden></div>
+     <div class="lbody" id="lbody"></div>`;
+    $('#q').value = S.q; $('#fo').checked = S.fo; $('#sort').value = S.sort;
+  }
+  const fill = (id, list, val, all) => { const el = $('#' + id); const cur = val; el.innerHTML = `<option value="">${all}</option>` + list.map(([k, t]) => `<option value="${esc(k)}"${k === cur ? ' selected' : ''}>${esc(t)}</option>`).join(''); };
+  fill('fp', S.plans.map(p => [p.id, p.name || 'Bản vẽ']), S.fp, 'Tất cả bản vẽ');
+  fill('fu', units().map(u => [u, u]), S.fu, 'Tất cả đơn vị');
+  fill('fc', cats().map(c => [c, c]), S.fc, 'Tất cả hạng mục');
+  $('#lChips').innerHTML = chipsHtml();
+  const all = S.obs;
+  const cnt = k => all.filter(o => (o.status || 'new') === k).length;
+  const late = all.filter(overdue).length;
+  $('#kpis').innerHTML = `<button class="kpi" data-k="all"><strong>${all.length}</strong><span>Tổng số</span></button>` +
+    ST.map(s => `<button class="kpi" data-k="${s.k}" style="--c:${s.c}"><strong>${cnt(s.k)}</strong><span>${s.t}</span></button>`).join('') +
+    `<button class="kpi late" data-k="late"><strong>${late}</strong><span>Quá hạn</span></button>`;
+  renderListBody();
+}
+function sortList(list) {
+  const by = {
+    no: (a, b) => (+b.no || 0) - (+a.no || 0), noA: (a, b) => (+a.no || 0) - (+b.no || 0),
+    due: (a, b) => (a.due || '9999') < (b.due || '9999') ? -1 : (a.due || '9999') > (b.due || '9999') ? 1 : (+a.no || 0) - (+b.no || 0),
+    prio: (a, b) => (+b.prio || 0) - (+a.prio || 0) || (+a.no || 0) - (+b.no || 0),
+    upd: (a, b) => (+b.updatedAt || 0) - (+a.updatedAt || 0)
+  }[S.sort] || ((a, b) => (+b.no || 0) - (+a.no || 0));
+  return [...list].sort(by);
+}
+function renderListBody() {
+  const body = $('#lbody'); if (!body) return;
+  const list = sortList(filtered());
+  body.innerHTML = list.length ? `<div class="lrow lth"><input type="checkbox" id="selAll" aria-label="Chọn tất cả" ${list.length && list.every(o => S.sel.has(o.id)) ? 'checked' : ''} ${S.ro ? 'disabled' : ''}><span>Số</span><span>Nội dung</span><span class="c4">Hạn xử lý</span><span class="c5">Trạng thái</span></div>` +
+    list.map(o => `<div class="lrow"><input type="checkbox" data-sel="${esc(o.id)}" aria-label="Chọn quan sát số ${+o.no || 0}" ${S.sel.has(o.id) ? 'checked' : ''} ${S.ro ? 'disabled' : ''}>
+     <span class="num" style="--c:${stc(o.status)}">${+o.no || 0}</span>
+     <button class="open" data-open="${esc(o.id)}"><span class="rt">${esc(o.title || '(chưa có nội dung)')}</span><br><span class="rm">${esc(planName(o.planId))} · ${esc(o.cat || 'Chưa phân loại')} · ${esc(o.unit || 'Chưa giao')} · ${esc(prt(o.prio))}${Array.isArray(o.photos) && o.photos.length ? ' · ' + o.photos.length + ' ảnh' : ''}</span></button>
+     <span class="c4 rm">${o.due ? (overdue(o) ? `<span class="late-t">${esc(fmtD(o.due))} · quá hạn</span>` : esc(fmtD(o.due))) : 'Chưa đặt hạn'}</span>
+     <span class="c5"><span class="badge" style="--c:${stc(o.status)}">${esc(stt(o.status))}</span></span></div>`).join('')
+    : `<div class="empty">${S.obs.length ? 'Không có quan sát nào khớp bộ lọc.' : (S.obsReady ? 'Chưa có quan sát nào. Vào tab Bản vẽ để ghim quan sát đầu tiên.' : 'Đang tải…')}</div>`;
+  renderBulk();
+}
+function renderBulk() {
+  const b = $('#bulk'); if (!b) return;
+  const n = S.sel.size; b.hidden = !n || S.ro;
+  if (!n) return;
+  b.innerHTML = `<strong>Đã chọn ${n}</strong>
+   <select id="bSt" aria-label="Đổi trạng thái"><option value="">Đổi trạng thái…</option>${ST.map(s => `<option value="${s.k}">${s.t}</option>`).join('')}</select>
+   <select id="bU" aria-label="Giao đơn vị"><option value="">Giao cho đơn vị…</option>${units().map(u => `<option value="${esc(u)}">${esc(u)}</option>`).join('')}</select>
+   <input type="date" id="bD" aria-label="Đặt hạn xử lý" style="width:auto">
+   <button data-a="bApply">Áp dụng</button><button data-a="bDel">Xoá</button><button data-a="bClear">Bỏ chọn</button>`;
+}
+async function bulkApply() {
+  const st = $('#bSt').value, u = $('#bU').value, d = $('#bD').value;
+  if (!st && !u && !d) { toast('Chọn trạng thái, đơn vị hoặc hạn cần áp dụng'); return; }
+  const ids = [...S.sel]; busy(`Đang cập nhật ${ids.length} quan sát…`);
+  let ok = 0;
+  for (const id of ids) {
+    const o = S.obs.find(x => x.id === id); if (!o) continue;
+    const ch = []; const up = {updatedAt: Date.now(), updatedBy: S.me};
+    if (st && st !== o.status) { up.status = st; ch.push('Trạng thái: ' + stt(o.status) + ' → ' + stt(st)); if ((st === 'check' || st === 'closed') && !o.done) { up.done = today(); ch.push('Ngày xử lý: ' + fmtD(up.done)); } }
+    if (u && u !== o.unit) { up.unit = u; ch.push('Đơn vị: ' + u); }
+    if (d && d !== o.due) { up.due = d; ch.push('Hạn: ' + fmtD(d)); }
+    if (!ch.length) continue;
+    up.log = [...(Array.isArray(o.log) ? o.log : []), {at: Date.now(), by: S.me, t: ch.join('; ') + ' (cập nhật hàng loạt)'}].slice(-100);
+    try { await S.db.doc('obs/' + id).update(up); ok++; } catch (e) { toast('Lỗi khi cập nhật: ' + (e && e.message || ''), 'err'); break; }
+  }
+  busy(null); S.sel.clear(); renderListBody(); toast(`Đã cập nhật ${ok} quan sát`);
+}
+async function bulkDel() {
+  const ids = [...S.sel];
+  if (!await ask(`Xoá ${ids.length} quan sát đã chọn? Ảnh kèm theo cũng bị xoá và không khôi phục được.`, 'Xoá', true)) return;
+  busy('Đang xoá…');
+  for (const id of ids) { const o = S.obs.find(x => x.id === id); await delObs(o, true); }
+  busy(null); S.sel.clear(); renderListBody(); toast('Đã xoá');
+}
+
+/* ---------- editor ---------- */
+let E = null;
+function openEditor(o) {
+  E = {d: JSON.parse(JSON.stringify(o)), isNew: !o.id, added: []};
+  if (!Array.isArray(E.d.photos)) E.d.photos = [];
+  drawEditor();
+}
+function drawEditor() {
+  const d = E.d, ro = S.ro, pl = S.plans.find(x => x.id === d.planId);
+  const dlg = $('#dlg'); dlg.className = 'dlg drawer';
+  dlg.innerHTML = `<div class="dh"><h2>${E.isNew ? 'Quan sát mới' : 'Quan sát số ' + (+d.no || 0)}</h2><button class="x" data-a="eClose" aria-label="Đóng">×</button></div>
+   <div class="db">
+    <p class="muted" style="margin:0">Bản vẽ: ${esc(pl ? pl.name : '—')}${!E.isNew ? ` <button class="link" data-a="eShow">Xem trên bản vẽ</button>` : ''}${!E.isNew && !ro ? ` <button class="link" data-a="eMove">Di chuyển ghim</button>` : ''}${!E.isNew ? `<br>Ghi nhận ${esc(fmtT(d.createdAt))}${d.createdBy ? ' bởi ' + esc(nm(d.createdBy)) : ''}` : ''}</p>
+    <div class="lbl">Ảnh hiện trường</div>
+    <div class="photos" id="ePh"></div>
+    <label>Nội dung tồn tại<input id="eTitle" maxlength="200" value="${esc(d.title)}" placeholder="Ví dụ: Nắp hố ga HG-12 lệch cao độ so với mặt đường"></label>
+    <label>Mô tả, yêu cầu khắc phục<textarea id="eDesc" rows="4" maxlength="4000" placeholder="Hiện trạng, vị trí cụ thể, yêu cầu xử lý">${esc(d.desc)}</textarea></label>
+    <div class="g2">
+     <label>Hạng mục<select id="eCat">${opts(cats(), d.cat || '', '— Chọn hạng mục —')}</select></label>
+     <label>Đơn vị phụ trách<select id="eUnit">${opts(units(), d.unit || '', '— Chọn đơn vị —')}</select></label>
+     <label>Mức độ<select id="ePrio">${PR.map(p => `<option value="${p.k}"${+d.prio === p.k ? ' selected' : ''}>${p.t}</option>`).join('')}</select></label>
+     <label>Hạn xử lý<input type="date" id="eDue" value="${esc(fmtD(d.due) ? d.due : '')}"></label>
+     <label>Ngày xử lý xong<input type="date" id="eDone" value="${esc(fmtD(d.done) ? d.done : '')}"></label>
+    </div>
+    <div class="lbl">Trạng thái</div>
+    <div class="seg" id="eSt">${ST.map(s => `<button type="button" data-est="${s.k}" aria-pressed="${(d.status || 'new') === s.k}" style="--c:${s.c}">${s.t}</button>`).join('')}</div>
+    ${!E.isNew ? `<div class="lbl">Trao đổi</div><div class="cm" id="eCm"></div>
+      ${ro ? '' : `<div class="cmf"><input id="eCmT" maxlength="1000" placeholder="Phản hồi của nhà thầu, kết quả kiểm tra…" aria-label="Nội dung trao đổi"><button data-a="eCm">Gửi</button></div>`}
+      <details><summary>Lịch sử thay đổi</summary><div class="log" id="eLog"></div></details>` : ''}
+   </div>
+   <div class="df">${ro ? '<button data-a="eClose">Đóng</button>' : `<button class="pri" data-a="eSave">${E.isNew ? 'Lưu quan sát' : 'Lưu thay đổi'}</button><button data-a="eClose">Huỷ</button>${!E.isNew ? '<button class="danger" data-a="eDel">Xoá</button>' : ''}`}</div>`;
+  if (ro) dlg.querySelectorAll('.db input,.db textarea,.db select,.seg button').forEach(el => { el.disabled = true; });
+  $('#ov').hidden = false;
+  drawPhotos(); drawComments();
+  if (E.isNew) setTimeout(() => { const t = document.querySelector('[data-a=eCam]') || $('#eTitle'); if (t) t.focus(); }, 50);
+}
+function drawPhotos() {
+  const box = $('#ePh'); if (!box) return;
+  const canAdd = !S.ro && S.assets;
+  box.innerHTML = E.d.photos.map((p, i) => `<div class="ph"><button style="all:unset;cursor:pointer;display:block;width:100%;height:100%" data-ph="${i}" aria-label="Xem ảnh ${i + 1}"><img src="${blobUrl(p.id)}" alt="Ảnh hiện trường ${i + 1}" loading="lazy"></button>${S.ro ? '' : `<button class="rm" data-phrm="${i}" aria-label="Bỏ ảnh ${i + 1}">×</button>`}</div>`).join('') +
+    (canAdd ? (E.d.photos.length ? '<button class="addph cam" data-a="eCam">Chụp thêm</button><button class="addph" data-a="ePhoto">+ Ảnh có sẵn</button>' : `<div class="camgo"><button class="pri" data-a="eCam"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9Zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>Chụp ảnh</button><button data-a="ePhoto">Chọn ảnh có sẵn</button></div>`) : (E.d.photos.length ? '' : `<p class="muted" style="margin:0;grid-column:1/-1">${S.ro ? 'Không có ảnh.' : 'Tài khoản này chưa tải được ảnh lên.'}</p>`));
+}
+const nm = id => S.names[id] || (id && id === S.me ? 'Bạn' : 'Thành viên');
+async function resolveNames(ids) {
+  const need = [...new Set(ids.filter(i => typeof i === 'string' && i && !(i in S.names)))];
+  if (!need.length || !S.user || typeof S.user.profiles !== 'function') return false;
+  try { const ps = await S.user.profiles(need); for (const i of need) S.names[i] = (ps && ps[i] && ps[i].name) || ''; return true; } catch (e) { return false; }
+}
+function drawComments() {
+  const cm = $('#eCm'); if (!cm) return;
+  const o = S.obs.find(x => x.id === E.d.id) || E.d;
+  const cs = Array.isArray(o.comments) ? o.comments : [], lg = Array.isArray(o.log) ? o.log : [];
+  cm.innerHTML = cs.length ? cs.map(c => `<div>${esc(c.text)}<small>${esc(nm(c.by))} · ${esc(fmtT(c.at))}</small></div>`).join('') : '<p class="muted" style="margin:0">Chưa có trao đổi.</p>';
+  const lb = $('#eLog'); if (lb) lb.innerHTML = lg.slice().reverse().map(l => `<span>${esc(fmtT(l.at))} · ${esc(nm(l.by))}: ${esc(l.t)}</span>`).join('') || '<span>Chưa có.</span>';
+  const ids = [...cs.map(c => c.by), ...lg.map(l => l.by), o.createdBy];
+  resolveNames(ids).then(ch => { if (ch && E && E.d.id === o.id && !$('#ov').hidden) drawCommentsOnly(); });
+}
+function drawCommentsOnly() { const keep = $('#eCmT') ? $('#eCmT').value : null; drawComments(); if (keep != null && $('#eCmT')) $('#eCmT').value = keep; }
+function refreshEditorLive() { if ($('#eCm')) drawComments(); }
+function readEditor() {
+  const d = E.d;
+  d.title = $('#eTitle').value.trim(); d.desc = $('#eDesc').value.trim();
+  d.cat = $('#eCat').value; d.unit = $('#eUnit').value; d.prio = +$('#ePrio').value || 2; d.due = $('#eDue').value || ''; d.done = $('#eDone') ? ($('#eDone').value || '') : (d.done || '');
+  const st = document.querySelector('#eSt [aria-pressed=true]'); d.status = st ? st.dataset.est : 'new';
+}
+async function saveEditor() {
+  readEditor();
+  const d = E.d;
+  if (!d.done && (d.status === 'check' || d.status === 'closed')) d.done = today();
+  if (!d.title) { toast('Nhập nội dung tồn tại trước khi lưu', 'err'); $('#eTitle').focus(); return; }
+  const now = Date.now();
+  const body = {title: d.title, desc: d.desc, cat: d.cat, unit: d.unit, prio: d.prio, due: d.due, done: d.done || '', status: d.status,
+    photos: d.photos.map(p => ({id: String(p.id), w: +p.w || 0, h: +p.h || 0})), updatedAt: now, updatedBy: S.me};
+  const btn = document.querySelector('[data-a=eSave]'); if (btn) btn.disabled = true;
+  try {
+    if (E.isNew) {
+      const no = S.obs.reduce((m, o) => Math.max(m, +o.no || 0), 0) + 1;
+      Object.assign(body, {projectId: S.pid, planId: d.planId, x: +d.x, y: +d.y, no, createdAt: now, createdBy: S.me, comments: [], log: [{at: now, by: S.me, t: 'Ghi nhận mới'}]});
+      await S.db.collection('obs').doc().set(body);
+      toast('Đã lưu quan sát số ' + no);
+    } else {
+      const o = S.obs.find(x => x.id === d.id) || {};
+      const ch = [];
+      if ((o.status || 'new') !== d.status) ch.push('Trạng thái: ' + stt(o.status) + ' → ' + stt(d.status));
+      if ((o.unit || '') !== d.unit) ch.push('Đơn vị: ' + (d.unit || 'bỏ giao'));
+      if ((o.due || '') !== d.due) ch.push('Hạn: ' + (fmtD(d.due) || 'bỏ hạn'));
+      if ((o.done || '') !== (d.done || '')) ch.push('Ngày xử lý: ' + (fmtD(d.done) || 'bỏ'));
+      if (+o.prio !== d.prio) ch.push('Mức độ: ' + prt(d.prio));
+      if ((o.title || '') !== d.title || (o.desc || '') !== d.desc) ch.push('Sửa nội dung');
+      if ((o.cat || '') !== d.cat) ch.push('Hạng mục: ' + (d.cat || 'bỏ'));
+      const op = (Array.isArray(o.photos) ? o.photos : []).length;
+      if (op !== d.photos.length) ch.push('Ảnh: ' + op + ' → ' + d.photos.length);
+      if (ch.length) body.log = [...(Array.isArray(o.log) ? o.log : []), {at: now, by: S.me, t: ch.join('; ')}].slice(-100);
+      await S.db.doc('obs/' + d.id).update(body);
+      // photos removed during this edit: delete their files
+      const kept = new Set(d.photos.map(p => p.id));
+      for (const p of (Array.isArray(o.photos) ? o.photos : [])) if (!kept.has(p.id) && S.assets) S.assets.delete(p.id).catch(() => {});
+      toast('Đã lưu thay đổi');
+    }
+    E.added = []; closeDlg(); E = null;
+  } catch (e) {
+    if (btn) btn.disabled = false;
+    toast(e && e.code === 'quota_exceeded' ? 'Kho dữ liệu đã đầy, cần xoá bớt dữ liệu cũ.' : 'Không lưu được: ' + (e && e.message || ''), 'err');
+  }
+}
+async function cancelEditor() {
+  if (E && E.added.length && S.assets) for (const id of E.added) S.assets.delete(id).catch(() => {});
+  closeDlg(); E = null;
+}
+async function delObs(o, quiet) {
+  if (!o) return;
+  try {
+    await S.db.doc('obs/' + o.id).delete();
+    if (S.assets) for (const p of (Array.isArray(o.photos) ? o.photos : [])) S.assets.delete(p.id).catch(() => {});
+  } catch (e) { if (!quiet) toast('Không xoá được: ' + (e && e.message || ''), 'err'); }
+}
+async function addComment() {
+  const t = $('#eCmT'); const text = t.value.trim(); if (!text) return;
+  const o = S.obs.find(x => x.id === E.d.id); if (!o) return;
+  const b = document.querySelector('[data-a=eCm]'); b.disabled = true;
+  try {
+    await S.db.doc('obs/' + o.id).update({comments: [...(Array.isArray(o.comments) ? o.comments : []), {at: Date.now(), by: S.me, text}].slice(-200), updatedAt: Date.now(), updatedBy: S.me});
+    t.value = '';
+  } catch (e) { toast('Không gửi được: ' + (e && e.message || ''), 'err'); }
+  b.disabled = false;
+}
+async function shrinkPhoto(file) {
+  const im = await decode(file); const {w, h} = dims(im);
+  const k = Math.min(1, 1600 / Math.max(w, h));
+  const c = mk(Math.round(w * k), Math.round(h * k)); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  if (im.close) im.close();
+  return {blob: await toBlob(c, 'image/jpeg', .82), w: c.width, h: c.height};
+}
+async function addPhotos(files) {
+  if (!E || !S.assets) return;
+  const list = [...files].slice(0, 12);
+  for (const [i, f] of list.entries()) {
+    busy(`Đang tải ảnh ${i + 1}/${list.length}…`);
+    try {
+      const r = await shrinkPhoto(f);
+      const a = await S.assets.upload(r.blob);
+      E.d.photos.push({id: a.id, w: r.w, h: r.h}); E.added.push(a.id);
+    } catch (e) { toast('Ảnh “' + f.name + '” chưa tải được: ' + (e && e.message || ''), 'err'); }
+  }
+  busy(null);
+  readEditor(); drawPhotos();
+  if (E && E.isNew && !E.d.title) { const t = $('#eTitle'); if (t) { t.scrollIntoView({block: 'center', behavior: 'smooth'}); try { t.focus({preventScroll: true}); } catch (e) {} } }
+}
+let LBI = {list: [], i: 0};
+function lightbox(list, i) {
+  LBI = {list, i};
+  const lb = $('#lb'); lb.hidden = false;
+  lb.innerHTML = `<img alt="Ảnh hiện trường" id="lbImg"><div class="lbb"><button data-lb="-1">‹ Trước</button><span style="color:#fff;align-self:center" id="lbN"></span><button data-lb="1">Sau ›</button><button data-lb="0">Đóng</button></div>`;
+  showLb();
+}
+function showLb() { $('#lbImg').src = blobUrl(LBI.list[LBI.i].id); $('#lbN').textContent = (LBI.i + 1) + '/' + LBI.list.length; }
+
+/* ---------- plans upload ---------- */
+let pdfLibP = null;
+function pdfLib() {
+  if (!pdfLibP) pdfLibP = (async () => {
+    await loadScript('./lib/pdf.worker.min.js');
+    await loadScript('./lib/pdf.min.js');
+    if (!W.pdfjsLib) throw new Error('Không nạp được thư viện PDF');
+    return W.pdfjsLib;
+  })().catch(e => { pdfLibP = null; throw e; });
+  return pdfLibP;
+}
+function pickPages(n, base) {
+  return new Promise(res => {
+    const d = $('#dlg2');
+    d.innerHTML = `<div class="dh"><h2>Chọn trang bản vẽ</h2></div><div class="db"><p style="margin:0">Tệp “${esc(base)}” có ${n} trang. Mỗi trang chọn sẽ thành một bản vẽ.</p>
+      <div class="ract"><button type="button" data-pk="all">Chọn tất cả</button><button type="button" data-pk="none">Bỏ chọn</button></div>
+      <div class="pages">${Array.from({length: n}, (_, i) => `<label class="ck"><input type="checkbox" value="${i + 1}" ${i < 30 ? 'checked' : ''}> Trang ${i + 1}</label>`).join('')}</div></div>
+      <div class="df"><button class="pri" data-pk="ok">Tải các trang đã chọn</button><button data-pk="x">Thôi</button></div>`;
+    $('#ov2').hidden = false;
+    d.onclick = e => {
+      const b = e.target.closest('[data-pk]'); if (!b) return;
+      const k = b.dataset.pk, boxes = [...d.querySelectorAll('.pages input')];
+      if (k === 'all' || k === 'none') { boxes.forEach(x => { x.checked = k === 'all'; }); return; }
+      $('#ov2').hidden = true; d.onclick = null;
+      res(k === 'ok' ? boxes.filter(x => x.checked).map(x => +x.value) : null);
+    };
+  });
+}
+async function savePlan(blob, w, h, name, meta) {
+  meta = meta || {};
+  const a = await S.assets.upload(blob);
+  const ref = S.db.collection('plans').doc();
+  await ref.set({projectId: S.pid, name, zone: meta.zone || '', paper: meta.paper || '', orient: meta.orient || '', assetId: a.id, w, h, order: Date.now() + Math.random(), createdAt: Date.now(), createdBy: S.me});
+  S.planId = ref.id; LS.set('plan', S.planId);
+}
+async function addPlanFiles(files) {
+  if (!S.assets) { toast('Tài khoản này chưa có quyền tải bản vẽ', 'err'); return; }
+  const meta = await planSetup(files); if (!meta) return;
+  for (const f of files) {
+    const base = f.name.replace(/\.[^.]+$/, '');
+    try {
+      if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
+        busy('Đang mở tệp PDF…');
+        const lib = await pdfLib();
+        const pdf = await lib.getDocument({data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false}).promise;
+        let pages = [1];
+        if (pdf.numPages > 1) { busy(null); pages = await pickPages(pdf.numPages, base); if (!pages || !pages.length) continue; }
+        for (const [i, n] of pages.entries()) {
+          busy(`Đang xử lý trang ${n} (${i + 1}/${pages.length})…`);
+          const pg = await pdf.getPage(n); const v1 = pg.getViewport({scale: 1});
+          const sc = Math.min(MAXPX / Math.max(v1.width, v1.height), 5);
+          const vp = pg.getViewport({scale: sc});
+          const c = mk(Math.floor(vp.width), Math.floor(vp.height)); const x = c.getContext('2d');
+          x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+          await pg.render({canvasContext: x, viewport: vp}).promise;
+          const sh = toSheet(c, c.width, c.height, meta), out = sh || c;
+          await savePlan(await toBlob(out, 'image/jpeg', .9), out.width, out.height, pdf.numPages > 1 ? base + ' – trang ' + n : base, sheetMeta(meta, c.width, c.height));
+          if (sh) sh.width = sh.height = 1;
+          pg.cleanup(); c.width = c.height = 1;
+        }
+        pdf.destroy();
+      } else if (/^image\//.test(f.type)) {
+        busy('Đang tải ảnh bản vẽ…');
+        const im = await decode(f); let {w, h} = dims(im);
+        let blob = f;
+        const sh = toSheet(im, w, h, meta);
+        const m2 = sheetMeta(meta, w, h);
+        if (sh) { blob = await toBlob(sh, 'image/jpeg', .9); w = sh.width; h = sh.height; sh.width = sh.height = 1; }
+        else if (Math.max(w, h) > MAXPX || !/^image\/(jpeg|png|webp)$/.test(f.type)) {
+          const k = Math.min(1, MAXPX / Math.max(w, h)); const c = mk(Math.round(w * k), Math.round(h * k));
+          const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+          blob = await toBlob(c, 'image/jpeg', .9); w = c.width; h = c.height;
+        }
+        await savePlan(blob, w, h, base, m2);
+      } else { toast('Tệp “' + f.name + '” không phải PDF hoặc ảnh', 'err'); }
+    } catch (e) { toast('Không xử lý được “' + f.name + '”: ' + (e && e.message || ''), 'err'); }
+  }
+  busy(null); S.planKey = ''; if (S.tab !== 'plan') { S.tab = 'plan'; LS.set('tab', 'plan'); } render();
+}
+
+/* ---------- project dialogs ---------- */
+function projDialog(p) {
+  const isNew = !p; p = p || {};
+  const dlg = $('#dlg'); dlg.className = 'dlg';
+  dlg.innerHTML = `<div class="dh"><h2>${isNew ? 'Tạo dự án' : 'Thiết lập dự án'}</h2><button class="x" data-a="pClose" aria-label="Đóng">×</button></div>
+   <form class="db" id="pForm">
+    <label>Tên dự án, gói thầu<input name="name" required maxlength="160" value="${esc(p.name)}" placeholder="Ví dụ: Hạ tầng kỹ thuật khu NOXH – gói cấp điện chiếu sáng"></label>
+    <label>Địa điểm<input name="loc" maxlength="200" value="${esc(p.loc)}" placeholder="Phường, xã, tỉnh"></label>
+    <div class="g2">
+     <label>Chủ đầu tư<input name="owner" maxlength="160" value="${esc(p.owner)}"></label>
+     <label>Tư vấn giám sát<input name="supervisor" maxlength="160" value="${esc(p.supervisor)}"></label>
+     <label>Nhà thầu thi công<input name="contractor" maxlength="160" value="${esc(p.contractor)}"></label>
+     <label>Tư vấn thiết kế<input name="designer" maxlength="160" value="${esc(p.designer)}"></label>
+    </div>
+    <label>Đơn vị phụ trách xử lý (mỗi dòng một đơn vị)<textarea name="units" rows="4">${esc((strArr(p.units).length ? strArr(p.units) : DEF_UNITS).join('\n'))}</textarea></label>
+    <label>Hạng mục, loại tồn tại (mỗi dòng một mục)<textarea name="cats" rows="6">${esc((strArr(p.cats).length ? strArr(p.cats) : DEF_CATS).join('\n'))}</textarea></label>
+    ${isNew ? '' : `<div class="lbl">Bản vẽ</div><div class="plist">${S.plans.length ? S.plans.map(pl => `<div class="pi" data-pl="${esc(pl.id)}"><label>Tên bản vẽ<input data-f="name" maxlength="160" value="${esc(pl.name)}"></label><label>Hạng mục<input data-f="zone" maxlength="80" list="zoneList" value="${esc(pl.zone)}"></label><label>Khổ in<select data-f="paper">${['A3', 'A4'].map(k => `<option${(pl.paper || 'A3') === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label><button type="button" class="danger" data-delplan="${esc(pl.id)}">Xoá</button></div>`).join('') : '<p class="muted" style="margin:0">Chưa có bản vẽ.</p>'}</div>${zoneDatalist()}`}
+   </form>
+   <div class="df"><button class="pri" data-a="pSave">${isNew ? 'Tạo dự án' : 'Lưu'}</button><button data-a="pClose">Huỷ</button>${isNew ? '' : '<button class="danger" data-a="pDel">Xoá dự án</button>'}</div>`;
+  dlg.dataset.isnew = isNew ? '1' : '';
+  $('#ov').hidden = false;
+  setTimeout(() => { const n = dlg.querySelector('[name=name]'); if (n) n.focus(); }, 50);
+}
+async function saveProj() {
+  const f = $('#pForm'); const g = n => (f.elements[n] ? f.elements[n].value.trim() : '');
+  const lines = n => [...new Set(g(n).split('\n').map(x => x.trim()).filter(Boolean))].slice(0, 60);
+  if (!g('name')) { toast('Nhập tên dự án', 'err'); f.elements.name.focus(); return; }
+  const body = {name: g('name'), loc: g('loc'), owner: g('owner'), supervisor: g('supervisor'), contractor: g('contractor'), designer: g('designer'), units: lines('units'), cats: lines('cats'), updatedAt: Date.now()};
+  const isNew = $('#dlg').dataset.isnew === '1';
+  try {
+    if (isNew) {
+      const ref = S.db.collection('projects').doc();
+      await ref.set({...body, createdAt: Date.now(), createdBy: S.me});
+      closeDlg(); setProject(ref.id); toast('Đã tạo dự án');
+    } else {
+      await S.db.doc('projects/' + S.pid).update(body);
+      for (const row of f.querySelectorAll('.pi')) {
+        const pl = S.plans.find(x => x.id === row.dataset.pl); if (!pl) continue;
+        const name = row.querySelector('[data-f=name]').value.trim() || pl.name, zone = row.querySelector('[data-f=zone]').value.trim(), paper = row.querySelector('[data-f=paper]').value;
+        if (name !== pl.name || zone !== (pl.zone || '') || paper !== (pl.paper || 'A3')) await S.db.doc('plans/' + pl.id).update({name, zone, paper});
+      }
+      closeDlg(); toast('Đã lưu thiết lập');
+    }
+  } catch (e) { toast('Không lưu được: ' + (e && e.message || ''), 'err'); }
+}
+async function delPlan(id) {
+  const pl = S.plans.find(x => x.id === id); if (!pl) return;
+  const os = S.obs.filter(o => o.planId === id);
+  if (!await ask(`Xoá bản vẽ “${pl.name}”${os.length ? ` cùng ${os.length} quan sát trên đó` : ''}? Không khôi phục được.`, 'Xoá bản vẽ', true)) return;
+  busy('Đang xoá bản vẽ…');
+  for (const o of os) await delObs(o, true);
+  try { await S.db.doc('plans/' + id).delete(); if (S.assets) S.assets.delete(pl.assetId).catch(() => {}); } catch (e) { toast('Không xoá được: ' + (e && e.message || ''), 'err'); }
+  busy(null); closeDlg(); toast('Đã xoá bản vẽ');
+}
+async function delProj() {
+  const p = proj(); if (!p) return;
+  if (!await ask(`Xoá dự án “${p.name}” cùng ${S.plans.length} bản vẽ và ${S.obs.length} quan sát? Không khôi phục được.`, 'Xoá dự án', true)) return;
+  busy('Đang xoá dự án…');
+  for (const o of [...S.obs]) await delObs(o, true);
+  for (const pl of [...S.plans]) { try { await S.db.doc('plans/' + pl.id).delete(); if (S.assets) S.assets.delete(pl.assetId).catch(() => {}); } catch (e) {} }
+  try { await S.db.doc('projects/' + p.id).delete(); } catch (e) { toast('Không xoá được: ' + (e && e.message || ''), 'err'); }
+  busy(null); closeDlg(); setProject(null); toast('Đã xoá dự án');
+}
+
+/* ---------- report ---------- */
+function renderRep() {
+  const v = $('#vRep'); v.hidden = false;
+  const p = proj();
+  if (S.repPid !== S.pid || !v.firstChild) {
+    S.repPid = S.pid;
+    const parts = [['Chủ đầu tư', p.owner], ['Tư vấn giám sát', p.supervisor], ['Nhà thầu thi công', p.contractor]].filter(x => x[1]).map(x => 'Đại diện ' + x[0] + ' (' + x[1] + '): Ông/Bà ………… – Chức vụ …………').join('\n');
+    v.innerHTML = `<div class="rep"><form class="rform" id="rForm" onsubmit="return false">
+      <h2>Biên bản kiểm tra hiện trường</h2>
+      <label>Tiêu đề<input name="title" value="BIÊN BẢN KIỂM TRA HIỆN TRƯỜNG"></label>
+      <div class="g2"><label>Số biên bản<input name="no" placeholder="…/BB-KTHT"></label><label>Ngày kiểm tra<input type="date" name="date" value="${today()}"></label></div>
+      <label>Địa điểm<input name="loc" value="${esc(p.loc || '')}"></label>
+      <label>Thành phần tham dự<textarea name="att" rows="4">${esc(parts || 'Đại diện Chủ đầu tư: …\nĐại diện Tư vấn giám sát: …\nĐại diện Nhà thầu thi công: …')}</textarea></label>
+      <fieldset><legend>Phạm vi</legend>
+       <label>Bản vẽ<select name="plan"><option value="">Tất cả bản vẽ</option>${S.plans.map(pl => `<option value="${esc(pl.id)}">${esc(pl.name)}</option>`).join('')}</select></label>
+       <label>Đơn vị phụ trách<select name="unit"><option value="">Tất cả đơn vị</option>${units().map(u => `<option value="${esc(u)}">${esc(u)}</option>`).join('')}</select></label>
+       <div class="chips" style="margin-top:6px">${ST.map(s => `<label class="ck" style="min-height:36px"><input type="checkbox" name="st" value="${s.k}" ${s.k !== 'closed' ? 'checked' : ''}> ${s.t}</label>`).join('')}</div>
+       <label class="ck"><input type="checkbox" name="late"> Chỉ những mục quá hạn</label>
+      </fieldset>
+      <fieldset><legend>Trình bày</legend>
+       <label>Nhóm theo<select name="grp"><option value="unit">Đơn vị phụ trách</option><option value="plan">Bản vẽ</option><option value="">Không nhóm</option></select></label>
+       <label class="ck"><input type="checkbox" name="ov" checked> Sơ đồ vị trí tổng thể từng bản vẽ</label>
+       <label class="ck"><input type="checkbox" name="crop" checked> Cột hình ảnh: trích vị trí trên bản vẽ</label>
+       <label class="ck"><input type="checkbox" name="ph" checked> Cột hình ảnh: ảnh hiện trường (tối đa 2 ảnh mỗi mục)</label>
+      </fieldset>
+      <fieldset><legend>VI. Kết quả xử lý</legend>
+       <label class="ck"><input type="checkbox" name="res" checked> Thêm mục VI để các bên tổng kết kết quả xử lý và ký xác nhận</label>
+       <label>Ngày kiểm tra lại (để trống để ghi tay)<input type="date" name="resDate"></label>
+       <label>Nội dung kết quả xử lý (để trống để các bên ghi tay)<textarea name="resText" rows="3"></textarea></label>
+      </fieldset>
+      <label>Kết luận và yêu cầu<textarea name="concl" rows="4">Đề nghị các đơn vị khắc phục các tồn tại nêu trên đúng thời hạn, báo cáo kết quả để các bên kiểm tra, nghiệm thu.</textarea></label>
+      <p class="muted" id="rScope" style="margin:0"></p>
+      <div class="ract"><button data-a="rBuild">Xem trước</button><span id="rBtns" class="ract"></span></div>
+     </form><div class="rout" id="rOut"><p class="muted">Bấm “Xuất PDF” hoặc “Xuất Word” để tạo biên bản có sơ đồ vị trí, ảnh và phần ký của các bên; chữ trong tệp chọn, sao chép và sửa được. “Xem trước” cho xem nhanh trên màn hình.</p></div></div>`;
+    S.repPages = null;
+  }
+  repScope(); renderRepButtons();
+}
+function repSel() {
+  const f = $('#rForm'); if (!f) return [];
+  const sts = new Set([...f.querySelectorAll('[name=st]:checked')].map(x => x.value));
+  const pl = f.elements.plan.value, u = f.elements.unit.value, late = f.elements.late.checked;
+  return S.obs.filter(o => sts.has(o.status || 'new') && (!pl || o.planId === pl) && (!u || o.unit === u) && (!late || overdue(o)))
+    .sort((a, b) => (+a.no || 0) - (+b.no || 0));
+}
+function repScope() { const el = $('#rScope'); if (el) el.textContent = `Biên bản sẽ gồm ${repSel().length} quan sát theo phạm vi đã chọn.`; }
+function renderRepButtons() {
+  const b = $('#rBtns'); if (!b) return;
+  const has = !!(S.repPages && S.repPages.length);
+  b.innerHTML = (S.dl ? `<button class="pri" data-a="rPdf">Xuất PDF</button><button class="pri" data-a="rDocx">Xuất Word</button><button data-a="rCsv">Danh sách CSV</button>` : '<span class="muted">Đang mở kho dữ liệu…</span>');
+}
+
+const RP = {W: 1240, H: 1754, M: 100, F: '"Tinos","Times New Roman",Times,serif'};
+const IMC = new Map();
+function getImg(id) {
+  if (!IMC.has(id)) IMC.set(id, (async () => {
+    const r = await fetch(blobUrl(id));
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await decode(await r.blob());
+  })().catch(async () => {
+    return await new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => no(new Error('img')); i.src = blobUrl(id); });
+  }).catch(() => null));
+  return IMC.get(id);
+}
+function wrap(x, text, w) {
+  const out = [];
+  for (const para of String(text || '').split(/\r?\n/)) {
+    const words = para.split(/\s+/).filter(Boolean); let line = '';
+    if (!words.length) { out.push(''); continue; }
+    for (let wd of words) {
+      while (x.measureText(wd).width > w) { // break very long tokens
+        let k = wd.length; while (k > 1 && x.measureText(wd.slice(0, k)).width > w) k--;
+        if (line) { out.push(line); line = ''; }
+        out.push(wd.slice(0, k)); wd = wd.slice(k);
+      }
+      const t = line ? line + ' ' + wd : wd;
+      if (x.measureText(t).width <= w) line = t; else { out.push(line); line = wd; }
+    }
+    if (line) out.push(line);
+  }
+  return out;
+}
+function fitText(x, t, w) { t = String(t || ''); if (x.measureText(t).width <= w) return t; while (t.length > 1 && x.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; }
+class RDoc {
+  constructor() { this.pages = []; this.add(); }
+  add() { const c = mk(RP.W, RP.H), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, RP.W, RP.H); x.textBaseline = 'top'; this.pages.push(c); this.x = x; this.y = RP.M; }
+  get cw() { return RP.W - 2 * RP.M; }
+  get bottom() { return RP.H - RP.M - 30; }
+  need(h) { if (this.y + h > this.bottom && this.y > RP.M + 1) this.add(); }
+  font(sz, b, i) { this.x.font = `${i ? 'italic ' : ''}${b ? '700' : '400'} ${sz}px ${RP.F}`; }
+  text(t, o = {}) {
+    const {sz = 25, b = false, i = false, al = 'left', x = RP.M, w = this.cw, lh = 1.4, col = '#111', u = false} = o;
+    this.font(sz, b, i); const ls = wrap(this.x, t, w); const h = sz * lh;
+    for (const l of ls) {
+      this.need(h); this.x.fillStyle = col; this.x.textAlign = al;
+      const xx = al === 'center' ? x + w / 2 : al === 'right' ? x + w : x;
+      this.x.fillText(l, xx, this.y);
+      if (u) { const tw = this.x.measureText(l).width; const sx = al === 'center' ? xx - tw / 2 : al === 'right' ? xx - tw : xx; this.x.fillRect(sx, this.y + sz * 1.15, tw, 2); }
+      this.y += h;
+    }
+    this.x.textAlign = 'left';
+  }
+  h(t) { this.need(90); this.y += 18; this.text(t, {sz: 27, b: true}); this.y += 6; }
+}
+function drawPin(x, cx, cy, n, col, r) {
+  x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fillStyle = col; x.fill(); x.lineWidth = Math.max(2, r / 6); x.strokeStyle = '#fff'; x.stroke();
+  x.fillStyle = '#fff'; x.font = `700 ${Math.round(r * 1.05)}px "Hanken Grotesk",Arial,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText(String(n), cx, cy + 1); x.textAlign = 'left'; x.textBaseline = 'top';
+}
+function noImg(x, X, Y, w, h, t) { x.fillStyle = '#efefec'; x.fillRect(X, Y, w, h); x.fillStyle = '#777'; x.font = `400 18px ${RP.F}`; x.textAlign = 'center'; x.fillText(t, X + w / 2, Y + h / 2 - 9); x.textAlign = 'left'; }
+function coverDraw(x, im, X, Y, w, h) {
+  const {w: iw, h: ih} = dims(im); const k = Math.max(w / iw, h / ih); const sw = w / k, sh = h / k;
+  x.drawImage(im, (iw - sw) / 2, (ih - sh) / 2, sw, sh, X, Y, w, h);
+}
+async function buildReport() {
+  const f = $('#rForm'); const fv = n => f.elements[n].value;
+  const p = proj(); const items = repSel();
+  const opt = {grp: fv('grp'), ov: f.elements.ov.checked, crop: f.elements.crop.checked, ph: f.elements.ph.checked};
+  busy('Đang chuẩn bị biên bản…');
+  try { if (document.fonts && document.fonts.load) await Promise.all(['400 25px "Tinos"', '700 25px "Tinos"', 'italic 400 25px "Tinos"', '700 16px "Hanken Grotesk"'].map(s => document.fonts.load(s, 'ĐƯỢC ạ'))); } catch (e) {}
+  let miss = 0;
+  const img = async id => { if (!id) return null; const r = await getImg(id); if (!r) miss++; return r; };
+  const D = new RDoc(); const x = () => D.x;
+  const dt = fv('date') || today(); const [yy, mm, dd] = dt.split('-');
+  // header block
+  const colW = D.cw * .46, y0 = D.y;
+  D.text((p.owner || 'CHỦ ĐẦU TƯ').toUpperCase(), {sz: 23, b: true, al: 'center', w: colW});
+  const yL = D.y; D.y = y0;
+  D.text('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', {sz: 23, b: true, al: 'center', x: RP.M + D.cw * .42, w: D.cw * .58});
+  D.text('Độc lập – Tự do – Hạnh phúc', {sz: 24, b: true, al: 'center', x: RP.M + D.cw * .42, w: D.cw * .58, u: true});
+  D.y = Math.max(D.y, yL) + 14;
+  D.text(`${fv('loc') ? fv('loc') + ', ' : ''}ngày ${dd} tháng ${mm} năm ${yy}`, {sz: 23, i: true, al: 'right'});
+  D.y += 24;
+  D.text(fv('title') || 'BIÊN BẢN KIỂM TRA HIỆN TRƯỜNG', {sz: 34, b: true, al: 'center'});
+  if (fv('no')) D.text('Số: ' + fv('no'), {sz: 24, al: 'center'});
+  D.y += 16;
+  D.text('Dự án: ' + (p.name || ''), {b: true});
+  if (fv('loc')) D.text('Địa điểm: ' + fv('loc'));
+  D.text('Thời gian kiểm tra: ngày ' + fmtD(dt));
+  const pids = [...new Set(items.map(o => o.planId))];
+  D.text('Phạm vi: ' + (fv('plan') ? planName(fv('plan')) : pids.length + ' bản vẽ') + (fv('unit') ? '; đơn vị ' + fv('unit') : '') + '; ' + items.length + ' tồn tại.');
+  D.h('I. THÀNH PHẦN THAM DỰ');
+  for (const l of fv('att').split('\n').filter(s => s.trim())) D.text('– ' + l.trim());
+  // summary table
+  D.h('II. TỔNG HỢP TÌNH HÌNH XỬ LÝ');
+  const us = [...new Set(items.map(o => o.unit || 'Chưa giao'))];
+  const cols = ['Đơn vị phụ trách', 'Tổng', ...ST.map(s => s.t), 'Quá hạn'];
+  const cw0 = D.cw * .32, cwN = (D.cw - cw0) / (cols.length - 1), rh = 46;
+  const rowsT = [...us.map(u => { const a = items.filter(o => (o.unit || 'Chưa giao') === u); return [u, a.length, ...ST.map(s => a.filter(o => (o.status || 'new') === s.k).length), a.filter(overdue).length]; })];
+  rowsT.push(['Cộng', items.length, ...ST.map(s => items.filter(o => (o.status || 'new') === s.k).length), items.filter(overdue).length]);
+  const drawRow = (cells, bold, head) => {
+    D.need(head ? 64 : rh); const X = x(); const hh = head ? 64 : rh;
+    if (head) { X.fillStyle = '#ececE8'; X.fillRect(RP.M, D.y, D.cw, hh); }
+    X.strokeStyle = '#444'; X.lineWidth = 1.5; X.strokeRect(RP.M, D.y, D.cw, hh);
+    cells.forEach((c, i) => {
+      const cx = i === 0 ? RP.M : RP.M + cw0 + (i - 1) * cwN, w = i === 0 ? cw0 : cwN;
+      if (i) { X.beginPath(); X.moveTo(cx, D.y); X.lineTo(cx, D.y + hh); X.stroke(); }
+      D.font(head ? 19 : 21, bold || head); X.fillStyle = '#111';
+      if (head && i) { const ls = wrap(X, c, w - 10).slice(0, 2); ls.forEach((l, k) => { X.textAlign = 'center'; X.fillText(l, cx + w / 2, D.y + 8 + k * 24 + (ls.length === 1 ? 12 : 0)); }); X.textAlign = 'left'; }
+      else { X.textAlign = i ? 'center' : 'left'; X.fillText(i ? String(c) : fitText(X, c, w - 16), i ? cx + w / 2 : cx + 10, D.y + (hh - 21) / 2); X.textAlign = 'left'; }
+    });
+    D.y += hh;
+  };
+  drawRow(cols, false, true); rowsT.forEach((r, i) => drawRow(r, i === rowsT.length - 1, false));
+  D.y += 10;
+  // overview plans
+  let sec = 3; const roman = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+  if (opt.ov && items.length) {
+    D.h(roman[sec++] + '. SƠ ĐỒ VỊ TRÍ CÁC TỒN TẠI');
+    for (const pid of pids) {
+      const pl = S.plans.find(q => q.id === pid); if (!pl) continue;
+      busy('Đang vẽ sơ đồ ' + (pl.name || '') + '…');
+      const im = await img(pl.assetId);
+      const pw = +pl.w || 1000, phh = +pl.h || 700;
+      const k = Math.min(D.cw / pw, 1150 / phh); const w = pw * k, h = phh * k;
+      D.need(h + 50); const X = x(); const X0 = RP.M + (D.cw - w) / 2;
+      D.text('Bản vẽ: ' + (pl.name || ''), {sz: 22, i: true});
+      if (im) X.drawImage(im, X0, D.y, w, h); else noImg(X, X0, D.y, w, h, 'Không nhúng được hình bản vẽ');
+      X.strokeStyle = '#444'; X.lineWidth = 1.5; X.strokeRect(X0, D.y, w, h);
+      for (const o of items.filter(q => q.planId === pid)) drawPin(X, X0 + (+o.x || 0) * w, D.y + (+o.y || 0) * h, +o.no || 0, stc(o.status), 15);
+      D.y += h + 16;
+    }
+  }
+  // items
+  D.h(roman[sec++] + '. DANH MỤC TỒN TẠI VÀ YÊU CẦU XỬ LÝ');
+  if (!items.length) D.text('Không có tồn tại nào trong phạm vi đã chọn.', {i: true});
+  const groups = [];
+  if (opt.grp === 'unit') for (const u of us) groups.push([u, items.filter(o => (o.unit || 'Chưa giao') === u)]);
+  else if (opt.grp === 'plan') for (const pid of pids) groups.push(['Bản vẽ: ' + planName(pid), items.filter(o => o.planId === pid)]);
+  else groups.push(['', items]);
+  let done = 0;
+  for (const [gname, list] of groups) {
+    if (gname) { D.need(140); D.y += 6; D.text(gname + ' (' + list.length + ')', {sz: 25, b: true, col: '#111'}); D.y += 4; }
+    for (const o of list) {
+      busy(`Đang dựng mục ${++done}/${items.length}…`);
+      const pl = S.plans.find(q => q.id === o.planId);
+      const CS = opt.crop ? 270 : 0, tx = RP.M + (CS ? CS + 24 : 0), tw = D.cw - (CS ? CS + 24 : 0);
+      const X = x();
+      D.font(25, true); const tl = wrap(X, '#' + (+o.no || 0) + '. ' + (o.title || ''), tw).slice(0, 3);
+      D.font(21); const meta = [
+        'Hạng mục: ' + (o.cat || '—') + ' · Bản vẽ: ' + (pl ? pl.name : '—'),
+        'Đơn vị phụ trách: ' + (o.unit || 'Chưa giao') + ' · Mức độ: ' + prt(o.prio),
+        'Hạn xử lý: ' + (fmtD(o.due) || 'chưa đặt') + (overdue(o) ? ' (quá hạn)' : '') + ' · Trạng thái: ' + stt(o.status)
+      ].flatMap(m => wrap(X, m, tw));
+      D.font(23); const dl = o.desc ? wrap(X, o.desc, tw).slice(0, 12) : [];
+      const cs = Array.isArray(o.comments) ? o.comments : [];
+      D.font(21, false, true); const cl = cs.length ? wrap(X, 'Trao đổi gần nhất (' + fmtT(cs[cs.length - 1].at) + '): ' + cs[cs.length - 1].text, tw).slice(0, 4) : [];
+      const textH = tl.length * 34 + meta.length * 29 + 6 + dl.length * 32 + (cl.length ? 6 + cl.length * 29 : 0);
+      const phs = opt.ph ? (Array.isArray(o.photos) ? o.photos : []).slice(0, 3) : [];
+      const PH = phs.length ? 250 : 0;
+      const bh = Math.max(CS, textH) + (PH ? PH + 16 : 0) + 34;
+      D.need(bh);
+      const Y = D.y; const X2 = x();
+      if (CS && pl) {
+        const im = await img(pl.assetId);
+        const pw = +pl.w || 1000, phh = +pl.h || 700; const side = Math.max(260, Math.max(pw, phh) * .14);
+        let sx = (+o.x || 0) * pw - side / 2, sy = (+o.y || 0) * phh - side / 2;
+        sx = Math.max(0, Math.min(pw - side, sx)); sy = Math.max(0, Math.min(phh - side, sy));
+        const sW = Math.min(side, pw), sH = Math.min(side, phh);
+        X2.fillStyle = '#fff'; X2.fillRect(RP.M, Y, CS, CS);
+        if (im) { const k2 = CS / Math.max(sW, sH); X2.drawImage(im, sx, sy, sW, sH, RP.M, Y, sW * k2, sH * k2);
+          drawPin(X2, RP.M + ((+o.x || 0) * pw - sx) * k2, Y + ((+o.y || 0) * phh - sy) * k2, +o.no || 0, stc(o.status), 17); }
+        else noImg(X2, RP.M, Y, CS, CS, 'Không nhúng được hình');
+        X2.strokeStyle = '#444'; X2.lineWidth = 1.5; X2.strokeRect(RP.M, Y, CS, CS);
+      }
+      let ty = Y;
+      D.font(25, true); X2.fillStyle = '#111'; for (const l of tl) { X2.fillText(l, tx, ty); ty += 34; }
+      D.font(21); X2.fillStyle = '#444'; for (const l of meta) { X2.fillText(l, tx, ty); ty += 29; }
+      ty += 6; D.font(23); X2.fillStyle = '#111'; for (const l of dl) { X2.fillText(l, tx, ty); ty += 32; }
+      if (cl.length) { ty += 6; D.font(21, false, true); X2.fillStyle = '#333'; for (const l of cl) { X2.fillText(l, tx, ty); ty += 29; } }
+      let by = Y + Math.max(CS, textH) + 12;
+      if (PH) {
+        const pw3 = (D.cw - 2 * 16) / 3;
+        for (const [k, ph] of phs.entries()) { const im = await img(ph.id); const px = RP.M + k * (pw3 + 16); if (im) coverDraw(X2, im, px, by, pw3, PH); else noImg(X2, px, by, pw3, PH, 'Không nhúng được ảnh'); X2.strokeStyle = '#999'; X2.lineWidth = 1; X2.strokeRect(px, by, pw3, PH); }
+        by += PH + 4;
+      }
+      X2.fillStyle = stc(o.status); X2.fillRect(RP.M - 22, Y, 8, Math.max(CS, textH));
+      X2.strokeStyle = '#ccc'; X2.lineWidth = 1; X2.beginPath(); X2.moveTo(RP.M, by + 14); X2.lineTo(RP.M + D.cw, by + 14); X2.stroke();
+      D.y = by + 30;
+    }
+  }
+  D.h(roman[sec++] + '. KẾT LUẬN VÀ YÊU CẦU');
+  D.text(fv('concl') || '');
+  D.y += 10;
+  D.text('Biên bản được lập tại hiện trường, các bên thống nhất nội dung nêu trên.', {i: true});
+  // signatures
+  const sig = [['ĐẠI DIỆN CHỦ ĐẦU TƯ', p.owner], ['ĐẠI DIỆN TƯ VẤN GIÁM SÁT', p.supervisor], ['ĐẠI DIỆN NHÀ THẦU THI CÔNG', p.contractor]];
+  D.need(300); D.y += 24; const sw = D.cw / 3, sy0 = D.y; let sMax = sy0;
+  sig.forEach(([t, n], i) => { D.y = sy0; D.text(t, {sz: 21, b: true, al: 'center', x: RP.M + i * sw, w: sw - 10}); if (n) D.text(n, {sz: 19, al: 'center', x: RP.M + i * sw, w: sw - 10}); D.text('(Ký, ghi rõ họ tên)', {sz: 19, i: true, al: 'center', x: RP.M + i * sw, w: sw - 10}); sMax = Math.max(sMax, D.y); });
+  D.y = sMax + 180;
+  // footers
+  const n = D.pages.length;
+  D.pages.forEach((c, i) => { const X = c.getContext('2d'); X.strokeStyle = '#999'; X.lineWidth = 1; X.beginPath(); X.moveTo(RP.M, RP.H - RP.M + 4); X.lineTo(RP.W - RP.M, RP.H - RP.M + 4); X.stroke();
+    X.font = `400 18px ${RP.F}`; X.fillStyle = '#666'; X.textBaseline = 'top'; X.textAlign = 'left'; X.fillText(fitText(X, (p.name || '') + ' · ' + (fv('title') || ''), RP.W - 2 * RP.M - 160), RP.M, RP.H - RP.M + 14); X.textAlign = 'right'; X.fillText('Trang ' + (i + 1) + '/' + n, RP.W - RP.M, RP.H - RP.M + 14); X.textAlign = 'left'; });
+  busy(null);
+  return {pages: D.pages, miss};
+}
+async function makePdf(pages, jpeg) {
+  const enc = new TextEncoder(); const parts = []; let off = 0; const offs = [];
+  const push = v => { const b = typeof v === 'string' ? enc.encode(v) : v; parts.push(b); off += b.length; };
+  const obj = (n, ...body) => { offs[n] = off; push(n + ' 0 obj\n'); body.forEach(push); push('\nendobj\n'); };
+  push('%PDF-1.4\n'); push(new Uint8Array([37, 226, 227, 207, 211, 10]));
+  const its = pages.map((_, i) => ({pg: 3 + i * 3, ct: 4 + i * 3, im: 5 + i * 3}));
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, `<< /Type /Pages /Kids [${its.map(t => t.pg + ' 0 R').join(' ')}] /Count ${pages.length} >>`);
+  for (const [i, c] of pages.entries()) {
+    const t = its[i]; const jb = await jpeg(c);
+    obj(t.pg, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${t.im} 0 R >> >> /Contents ${t.ct} 0 R >>`);
+    const cs = 'q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+    obj(t.ct, `<< /Length ${cs.length} >>\nstream\n`, cs, '\nendstream');
+    obj(t.im, `<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jb.length} >>\nstream\n`, jb, '\nendstream');
+  }
+  const size = 3 + pages.length * 3; const xref = off;
+  push(`xref\n0 ${size}\n0000000000 65535 f \n`);
+  for (let i = 1; i < size; i++) push(String(offs[i]).padStart(10, '0') + ' 00000 n \n');
+  push(`trailer\n<< /Size ${size} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return parts;
+}
+const jpegOf = async c => new Uint8Array(await (await toBlob(c, 'image/jpeg', .85)).arrayBuffer());
+const fileBase = () => { const f = $('#rForm'); const p = proj(); return ('Bien ban kiem tra ' + ((f && f.elements.date.value) || today()) + ' ' + (p ? p.name : '')).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w\- .]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90); };
+async function doBuild() {
+  if (!repSel().length && !await ask('Phạm vi đã chọn không có tồn tại nào. Vẫn xem trước biên bản?', 'Vẫn xem')) return;
+  try {
+    busy('Đang chuẩn bị biên bản…');
+    const r = await W.__shtExport.pdf();
+    busy('Đang hiển thị bản xem trước…');
+    const lib = await pdfLib();
+    const pdf = await lib.getDocument({data: new Uint8Array(await r.blob.arrayBuffer()), isEvalSupported: false}).promise;
+    const out = $('#rOut'); out.innerHTML = '<div class="pvw"></div>'; const box = out.firstChild;
+    const cw = Math.min(1100, Math.max(600, out.clientWidth * (W.devicePixelRatio || 1)));
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const pg = await pdf.getPage(i); const v1 = pg.getViewport({scale: 1}); const vp = pg.getViewport({scale: cw / v1.width});
+      const c = mk(Math.floor(vp.width), Math.floor(vp.height)); c.setAttribute('aria-label', 'Trang ' + i);
+      await pg.render({canvasContext: c.getContext('2d'), viewport: vp}).promise; box.appendChild(c); pg.cleanup();
+    }
+    const n = pdf.numPages; pdf.destroy(); busy(null);
+    toast(`Bản xem trước ${n} trang, giống tệp PDF sẽ xuất`);
+  } catch (e) { busy(null); console.error(e); toast('Không tạo được bản xem trước: ' + (e && e.message || ''), 'err'); }
+}
+async function doExport(kind) {
+  if (!S.dl) return;
+  if (!repSel().length && !await ask('Phạm vi đã chọn không có tồn tại nào. Vẫn xuất biên bản?', 'Vẫn xuất')) return;
+  try {
+    busy('Đang chuẩn bị biên bản…');
+    const r = await W.__shtExport[kind]();
+    busy(null);
+    if (r.miss) toast('Một số hình chưa nhúng được vào biên bản; nội dung chữ vẫn đầy đủ.', 'err');
+    await S.dl.save({filename: fileBase() + (kind === 'pdf' ? '.pdf' : '.docx'), data: r.blob});
+  } catch (e) { busy(null); if (e && e.code === 'declined') return; console.error(e); toast('Chưa xuất được biên bản: ' + (e && e.message || ''), 'err'); }
+}
+const doPdf = () => doExport('pdf');
+const doDocx = () => doExport('docx');
+async function doCsv() {
+  if (!S.dl) return;
+  const list = repSel();
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const head = ['Số', 'Nội dung', 'Mô tả', 'Bản vẽ', 'Hạng mục', 'Đơn vị phụ trách', 'Mức độ', 'Hạn xử lý', 'Ngày xử lý xong', 'Trạng thái', 'Quá hạn', 'Số ảnh', 'Ngày ghi nhận', 'Cập nhật lần cuối'];
+  const rows = list.map(o => [+o.no || 0, o.title, o.desc, planName(o.planId), o.cat, o.unit, prt(o.prio), fmtD(o.due), fmtD(o.done), stt(o.status), overdue(o) ? 'Có' : '', Array.isArray(o.photos) ? o.photos.length : 0, o.createdAt ? fmtT(o.createdAt) : '', o.updatedAt ? fmtT(o.updatedAt) : '']);
+  const csv = '﻿' + [head, ...rows].map(r => r.map(q).join(',')).join('\r\n');
+  try { await S.dl.save({filename: fileBase().replace('Bien ban kiem tra', 'Danh sach ton tai') + '.csv', data: csv}); } catch (e) { if (e && e.code !== 'declined') toast('Chưa tải được tệp: ' + (e && e.message || ''), 'err'); }
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target;
+  const tab = t.closest('#tabs button');
+  if (tab) { S.tab = tab.dataset.t; LS.set('tab', S.tab); S.addMode = false; S.moveId = null; render(); return; }
+  const chip = t.closest('.chip[data-st]'); if (chip) { toggleSt(chip.dataset.st); return; }
+  const kpi = t.closest('.kpi'); if (kpi) {
+    const k = kpi.dataset.k; S.fo = k === 'late'; if ($('#fo')) $('#fo').checked = S.fo;
+    S.fst = new Set(k === 'all' || k === 'late' ? ST.map(s => s.k) : [k]); LS.set('fst', [...S.fst]); render(); return;
+  }
+  const pin = t.closest('.pin'); if (pin) { const o = S.obs.find(x => x.id === pin.dataset.id); if (o) { S.hl = o.id; renderPins(); openEditor(o); } return; }
+  const op = t.closest('[data-open]'); if (op) { const o = S.obs.find(x => x.id === op.dataset.open); if (o) { S.hl = o.id; if (S.tab === 'plan') { renderPins(); } openEditor(o); } return; }
+  const z = t.closest('[data-z]'); if (z) { const st = $('#stage'); if (!st) return; S.userMoved = z.dataset.z !== 'fit'; if (z.dataset.z === 'fit') fit(); else zoomAt(st.clientWidth / 2, st.clientHeight / 2, z.dataset.z === 'in' ? 1.4 : 1 / 1.4); return; }
+  const ph = t.closest('[data-ph]'); if (ph && E) { lightbox(E.d.photos, +ph.dataset.ph); return; }
+  const phr = t.closest('[data-phrm]'); if (phr && E) { readEditor(); const i = +phr.dataset.phrm; const [rm] = E.d.photos.splice(i, 1); if (rm && E.added.includes(rm.id)) { E.added = E.added.filter(a => a !== rm.id); if (S.assets) S.assets.delete(rm.id).catch(() => {}); } drawPhotos(); return; }
+  const lbb = t.closest('[data-lb]'); if (lbb) { const d = +lbb.dataset.lb; if (!d) { $('#lb').hidden = true; $('#lb').innerHTML = ''; return; } LBI.i = (LBI.i + d + LBI.list.length) % LBI.list.length; showLb(); return; }
+  const est = t.closest('[data-est]'); if (est && !S.ro) { document.querySelectorAll('#eSt [data-est]').forEach(b => b.setAttribute('aria-pressed', String(b === est))); const dn = $('#eDone'); if (dn && !dn.value && (est.dataset.est === 'check' || est.dataset.est === 'closed')) dn.value = today(); return; }
+  const dp = t.closest('[data-delplan]'); if (dp) { delPlan(dp.dataset.delplan); return; }
+  const a = t.closest('[data-a]'); if (!a) return;
+  const act = a.dataset.a;
+  if (act === 'addPlan') $('#fPlan').click();
+  else if (act === 'pinMode') { S.addMode = !S.addMode; if (!S.addMode) S.moveId = null; updAddUi(); }
+  else if (act === 'toList') { S.tab = 'list'; LS.set('tab', 'list'); S.fp = S.planId || ''; render(); }
+  else if (act === 'eClose') cancelEditor();
+  else if (act === 'eSave') saveEditor();
+  else if (act === 'ePhoto') { $('#fPhoto').value = ''; $('#fPhoto').click(); }
+  else if (act === 'eCam') { $('#fCam').value = ''; $('#fCam').click(); }
+  else if (act === 'pDisp') dispDialog();
+  else if (act === 'pPrint') printDialog();
+  else if (act === 'eCm') addComment();
+  else if (act === 'eDel') { const o = S.obs.find(x => x.id === E.d.id); ask(`Xoá quan sát số ${+o.no || 0}? Không khôi phục được.`, 'Xoá', true).then(ok => { if (ok) { delObs(o).then(() => toast('Đã xoá')); closeDlg(); E = null; } }); }
+  else if (act === 'eMove') { S.moveId = E.d.id; S.planId = E.d.planId; LS.set('plan', S.planId); closeDlg(); E = null; S.tab = 'plan'; LS.set('tab', 'plan'); S.addMode = true; render(); updAddUi(); toast('Chạm vào vị trí mới trên bản vẽ'); }
+  else if (act === 'eShow') { const id = E.d.id; S.planId = E.d.planId; LS.set('plan', S.planId); closeDlg(); E = null; S.hl = id; S.tab = 'plan'; LS.set('tab', 'plan'); S.planKey = ''; render(); }
+  else if (act === 'pClose') closeDlg();
+  else if (act === 'pSave') saveProj();
+  else if (act === 'pDel') delProj();
+  else if (act === 'bApply') bulkApply();
+  else if (act === 'bDel') bulkDel();
+  else if (act === 'bClear') { S.sel.clear(); renderListBody(); }
+  else if (act === 'rBuild') doBuild();
+  else if (act === 'rPdf') doPdf();
+  else if (act === 'rDocx') doDocx();
+  else if (act === 'rCsv') doCsv();
+});
+document.addEventListener('click', e => { if (e.target.id === 'newProj') projDialog(null); if (e.target.id === 'projSet') projDialog(proj()); });
+$('#proj').addEventListener('change', e => { const v = e.target.value; if (v === '__new') { e.target.value = S.pid || ''; projDialog(null); return; } setProject(v); S.repPid = null; });
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'planSel') { S.planId = t.value; LS.set('plan', S.planId); S.hl = null; render(); }
+  else if (t.id === 'fp') { S.fp = t.value; renderListBody(); }
+  else if (t.id === 'fu') { S.fu = t.value; renderListBody(); }
+  else if (t.id === 'fc') { S.fc = t.value; renderListBody(); }
+  else if (t.id === 'fo') { S.fo = t.checked; renderListBody(); }
+  else if (t.id === 'sort') { S.sort = t.value; renderListBody(); }
+  else if (t.dataset && t.dataset.sel) { if (t.checked) S.sel.add(t.dataset.sel); else S.sel.delete(t.dataset.sel); renderBulk(); }
+  else if (t.id === 'selAll') { const list = filtered(); if (t.checked) list.forEach(o => S.sel.add(o.id)); else list.forEach(o => S.sel.delete(o.id)); renderListBody(); }
+  else if (t.id === 'fPlan') { const fs = [...t.files]; t.value = ''; if (fs.length) addPlanFiles(fs); }
+  else if (t.id === 'fPhoto' || t.id === 'fCam') { const fs = [...t.files]; if (fs.length) addPhotos(fs); }
+  else if (t.closest && t.closest('#rForm')) repScope();
+});
+let qT = 0;
+document.addEventListener('input', e => { if (e.target.id === 'q') { clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => { S.q = v; renderListBody(); }, 150); } });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (!$('#lb').hidden) { $('#lb').hidden = true; return; }
+    if (!$('#ov2').hidden) { const x = document.querySelector('#dlg2 [data-r="0"],#dlg2 [data-pk="x"]'); if (x) x.click(); return; }
+    if (!$('#ov').hidden) { if (E) cancelEditor(); else closeDlg(); return; }
+    if (S.addMode) { S.addMode = false; S.moveId = null; updAddUi(); }
+  }
+  if (!$('#lb').hidden && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { LBI.i = (LBI.i + (e.key === 'ArrowRight' ? 1 : -1) + LBI.list.length) % LBI.list.length; showLb(); }
+  if (e.key === 'Enter' && e.target.id === 'eCmT') { e.preventDefault(); addComment(); }
+});
+$('#ov').addEventListener('click', e => { if (e.target.id === 'ov') { if (E) cancelEditor(); else closeDlg(); } });
+
+/* ---------- bản vẽ: hạng mục, khổ giấy, hiển thị, in ---------- */
+function zonesAll() { return [...new Set([...S.plans.map(p => p.zone || '').filter(Boolean), ...cats()])]; }
+function zoneDatalist() { return `<datalist id="zoneList">${zonesAll().map(z => `<option value="${esc(z)}"></option>`).join('')}</datalist>`; }
+function planOpts() {
+  const zs = [...new Set(S.plans.map(p => p.zone || ''))];
+  const one = p => `<option value="${esc(p.id)}"${p.id === S.planId ? ' selected' : ''}>${esc((p.name || 'Bản vẽ') + (p.paper ? ' · ' + p.paper : ''))}</option>`;
+  if (zs.length === 1 && !zs[0]) return S.plans.map(one).join('');
+  return zs.map(z => `<optgroup label="${esc(z ? 'Hạng mục: ' + z : 'Chưa gán hạng mục')}">${S.plans.filter(p => (p.zone || '') === z).map(one).join('')}</optgroup>`).join('');
+}
+function sheetMeta(m, w, h) { if (!m.paper) return {zone: m.zone, paper: '', orient: ''}; return {zone: m.zone, paper: m.paper, orient: m.orient === 'auto' ? (w >= h ? 'land' : 'port') : m.orient}; }
+function toSheet(src, w, h, m) {
+  if (!m || !m.paper) return null;
+  const land = m.orient === 'land' || (m.orient !== 'port' && w >= h);
+  const L = MAXPX, Sx = Math.round(L / Math.SQRT2);
+  const SW = land ? L : Sx, SH = land ? Sx : L;
+  const k = Math.min(SW / w, SH / h);
+  const c = mk(SW, SH), x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, SW, SH);
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(src, Math.round((SW - w * k) / 2), Math.round((SH - h * k) / 2), Math.round(w * k), Math.round(h * k));
+  return c;
+}
+function dlg2(html) { const d = $('#dlg2'); d.innerHTML = html; $('#ov2').hidden = false; return d; }
+function closeDlg2() { $('#ov2').hidden = true; $('#dlg2').onclick = null; $('#dlg2').innerHTML = ''; }
+function planSetup(files) {
+  return new Promise(res => {
+    const last = LS.get('upl', {paper: 'A3', orient: 'auto'});
+    const curZone = (plan() && plan().zone) || '';
+    const d = dlg2(`<div class="dh"><h2>Thiết lập bản vẽ tải lên</h2></div><form class="db" onsubmit="return false">
+      <p class="muted" style="margin:0">${files.length} tệp: ${esc([...files].map(f => f.name).join(', ').slice(0, 160))}</p>
+      <label>Hạng mục<input name="zone" maxlength="80" list="zoneList" value="${esc(curZone)}" placeholder="Ví dụ: Thoát nước mưa, Cấp điện chiếu sáng"></label>${zoneDatalist()}
+      <div class="lbl">Định dạng theo khổ giấy</div>
+      <div class="radios">${[['A3', 'A3'], ['A4', 'A4'], ['', 'Giữ nguyên bản gốc']].map(([k, t]) => `<label><input type="radio" name="paper" value="${k}"${(last.paper ?? 'A3') === k ? ' checked' : ''}> ${t}</label>`).join('')}</div>
+      <div class="lbl">Hướng giấy</div>
+      <div class="radios">${[['auto', 'Tự động theo bản vẽ'], ['land', 'Ngang'], ['port', 'Dọc']].map(([k, t]) => `<label><input type="radio" name="orient" value="${k}"${(last.orient || 'auto') === k ? ' checked' : ''}> ${t}</label>`).join('')}</div>
+      <p class="muted" style="margin:0">Bản vẽ được đặt vừa khổ giấy đã chọn, phần thừa để trắng, để khi in ra đúng khổ. Mỗi hạng mục có thể có nhiều bản vẽ.</p>
+     </form><div class="df"><button class="pri" data-ps="ok">Tải lên</button><button data-ps="x">Thôi</button></div>`);
+    d.onclick = e => {
+      const b = e.target.closest('[data-ps]'); if (!b) return;
+      const f = d.querySelector('form');
+      const r = b.dataset.ps === 'ok' ? {zone: f.elements.zone.value.trim(), paper: (f.querySelector('[name=paper]:checked') || {}).value || '', orient: (f.querySelector('[name=orient]:checked') || {}).value || 'auto'} : null;
+      if (r) LS.set('upl', {paper: r.paper, orient: r.orient});
+      closeDlg2(); res(r);
+    };
+  });
+}
+function dispDialog() {
+  const d = dlg2(`<div class="dh"><h2>Tùy chọn hiển thị</h2></div><form class="db" onsubmit="return false">
+    <div class="lbl">Cỡ ghim</div>
+    <div class="radios">${[[.75, 'Nhỏ'], [1, 'Vừa'], [1.4, 'Lớn']].map(([k, t]) => `<label><input type="radio" name="ps" value="${k}"${+DSP.ps === k ? ' checked' : ''}> ${t}</label>`).join('')}</div>
+    <label class="ck"><input type="checkbox" name="lbl"${DSP.lbl ? ' checked' : ''}> Hiện nội dung tồn tại cạnh ghim</label>
+    <p class="muted" style="margin:0">Lọc ghim theo trạng thái bằng các nút màu trên thanh bản vẽ. Chọn bản vẽ theo hạng mục ở ô chọn bản vẽ.</p>
+   </form><div class="df"><button class="pri" data-ds="ok">Áp dụng</button><button data-ds="x">Đóng</button></div>`);
+  d.onclick = e => {
+    const b = e.target.closest('[data-ds]'); if (!b) return;
+    if (b.dataset.ds === 'ok') { const f = d.querySelector('form'); DSP.ps = +((f.querySelector('[name=ps]:checked') || {}).value || 1); DSP.lbl = f.elements.lbl.checked; LS.set('disp', DSP); apply(); }
+    closeDlg2();
+  };
+}
+function printDialog() {
+  const pl = plan(); if (!pl) return;
+  const zn = pl.zone || '';
+  const d = dlg2(`<div class="dh"><h2>In bản vẽ</h2></div><form class="db" onsubmit="return false">
+    <div class="lbl">Bản vẽ</div>
+    <div class="radios" style="flex-direction:column;align-items:stretch">
+     <label><input type="radio" name="sc" value="one" checked> Bản vẽ đang xem: ${esc(pl.name || '')}</label>
+     ${zn ? `<label><input type="radio" name="sc" value="zone"> Các bản vẽ hạng mục ${esc(zn)} (${S.plans.filter(p => (p.zone || '') === zn).length})</label>` : ''}
+     <label><input type="radio" name="sc" value="all"> Tất cả bản vẽ của dự án (${S.plans.length})</label>
+    </div>
+    <div class="lbl">Khổ giấy</div>
+    <div class="radios">${[['', 'Theo thiết lập bản vẽ'], ['A3', 'A3'], ['A4', 'A4']].map(([k, t], i) => `<label><input type="radio" name="paper" value="${k}"${i ? '' : ' checked'}> ${t}</label>`).join('')}</div>
+    <div class="lbl">Ghim tồn tại</div>
+    <div class="radios">${[['flt', 'Theo bộ lọc đang hiển thị'], ['all', 'Tất cả'], ['none', 'Không in ghim']].map(([k, t], i) => `<label><input type="radio" name="pins" value="${k}"${i ? '' : ' checked'}> ${t}</label>`).join('')}</div>
+    <label class="ck"><input type="checkbox" name="lbl"${DSP.lbl ? ' checked' : ''}> In nội dung cạnh ghim</label>
+    <label class="ck"><input type="checkbox" name="leg" checked> Kèm bảng chú thích tồn tại sau mỗi bản vẽ</label>
+    <label class="ck"><input type="checkbox" name="tb" checked> Khung tên: dự án, hạng mục, bản vẽ, ngày in</label>
+    <p class="muted" style="margin:0">Ứng dụng tạo tệp PDF đúng khổ giấy; mở tệp rồi chọn In, hoặc gửi cho đơn vị in.</p>
+   </form><div class="df"><button class="pri" data-pp="ok">Xuất PDF để in</button><button data-pp="x">Thôi</button></div>`);
+  d.onclick = async e => {
+    const b = e.target.closest('[data-pp]'); if (!b) return;
+    const f = d.querySelector('form'); const v = n => (f.querySelector(`[name=${n}]:checked`) || {}).value;
+    const o = {sc: v('sc'), paper: v('paper') || '', pins: v('pins'), lbl: f.elements.lbl.checked, leg: f.elements.leg.checked, tb: f.elements.tb.checked};
+    closeDlg2(); if (b.dataset.pp !== 'ok') return;
+    const list = o.sc === 'all' ? S.plans : o.sc === 'zone' ? S.plans.filter(p => (p.zone || '') === zn) : [pl];
+    const obsOf = p => o.pins === 'none' ? [] : (o.pins === 'all' ? S.obs.filter(q => q.planId === p.id) : filtered({ignorePlan: true}).filter(q => q.planId === p.id)).sort((a, c) => (+a.no || 0) - (+c.no || 0));
+    try {
+      busy('Đang dựng bản vẽ để in…');
+      const r = await W.__shtExport.plans(list.map(p => ({p, obs: obsOf(p)})), o);
+      busy(null);
+      if (r.mixed) toast('Các bản vẽ đã chọn có khổ khác nhau, tệp in dùng khổ A3.'); else if (r.miss) toast('Có bản vẽ chưa đọc được hình nên không có trong tệp in.', 'err');
+      const nm = (list.length === 1 ? (pl.name || 'Ban ve') : (o.sc === 'zone' ? 'Ban ve ' + zn : 'Ban ve du an')) + ' ' + today();
+      await S.dl.save({filename: nm.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, ' ') + '.pdf', data: r.blob});
+    } catch (err) { busy(null); if (err && err.code === 'declined') return; console.error(err); toast('Chưa in được bản vẽ: ' + (err && err.message || ''), 'err'); }
+  };
+}
+$('#ov2').addEventListener('click', e => { if (e.target.id === 'ov2' && $('#dlg2').querySelector('[data-ds],[data-pp]')) closeDlg2(); });
+
+W.__sht = {S, makePdf, buildReport, wrap, openEditor, saveEditor, setProject, render, tap, V};
+W.__shtCtx = {S, proj, repSel, units, ST, stt, prt, stc, fmtD, fmtT, overdue, planName, getImg, drawPin, coverDraw, mk, today, busy, DSP};
+}
+</script>
+</body>
+</html>
