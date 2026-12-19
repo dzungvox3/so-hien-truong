@@ -1,5 +1,5 @@
 /* Sổ hiện trường – service worker: giữ ứng dụng chạy khi mất mạng và phục vụ ảnh, bản vẽ lưu trên máy. */
-const VER = 'sht-1.1.1';
+const VER = 'sht-1.1.2';
 const CORE = [
   './', './index.html', './huong-dan.html', './local.js', './export.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/maskable-512.png',

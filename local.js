@@ -1,7 +1,7 @@
 /* Sổ hiện trường – lớp dữ liệu trên máy (IndexedDB) thay cho kho dữ liệu claude.ai.
    Cung cấp window.claude.use('db' | 'user' | 'assets' | 'downloads') cùng giao diện mà ứng dụng đang dùng. */
 (() => {
-  const APP_VER = '1.1.1';
+  const APP_VER = '1.1.2';
   const DBN = 'sohientruong', DBV = 1;
   const W = window;
   const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);

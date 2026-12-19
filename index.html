@@ -1368,16 +1368,33 @@ document.addEventListener('change', e => {
 let qT = 0;
 document.addEventListener('input', e => { if (e.target.id === 'q') { clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => { S.q = v; renderListBody(); }, 150); } });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
+  if (e.key === 'Escape' && !e.isComposing && e.keyCode !== 229) {
     if (!$('#lb').hidden) { $('#lb').hidden = true; return; }
     if (!$('#ov2').hidden) { const x = document.querySelector('#dlg2 [data-r="0"],#dlg2 [data-pk="x"]'); if (x) x.click(); return; }
-    if (!$('#ov').hidden) { if (E) cancelEditor(); else closeDlg(); return; }
+    if (!$('#ov').hidden) { softClose(); return; }
     if (S.addMode) { S.addMode = false; S.moveId = null; updAddUi(); }
   }
   if (!$('#lb').hidden && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { LBI.i = (LBI.i + (e.key === 'ArrowRight' ? 1 : -1) + LBI.list.length) % LBI.list.length; showLb(); }
   if (e.key === 'Enter' && e.target.id === 'eCmT') { e.preventDefault(); addComment(); }
 });
-$('#ov').addEventListener('click', e => { if (e.target.id === 'ov') { if (E) cancelEditor(); else closeDlg(); } });
+let ovDown = null;
+document.addEventListener('pointerdown', e => { ovDown = e.target; }, true);
+function dlgDirty() {
+  if (E && E.added && E.added.length) return true;
+  for (const el of $('#dlg').querySelectorAll('input,textarea,select')) {
+    if (el.type === 'file' || el.type === 'button' || el.type === 'submit') continue;
+    if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked !== el.defaultChecked) return true; }
+    else if (el.tagName === 'SELECT') { if ([...el.options].some(o => o.selected !== o.defaultSelected)) return true; }
+    else if (el.value !== el.defaultValue) return true;
+  }
+  return false;
+}
+function softClose() {
+  const go = () => { if (E) cancelEditor(); else closeDlg(); };
+  if (!dlgDirty()) return go();
+  ask('Đóng hộp thoại này? Thông tin vừa nhập sẽ không được lưu.', 'Đóng, bỏ thông tin', true).then(ok => { if (ok) go(); });
+}
+$('#ov').addEventListener('click', e => { if (e.target.id === 'ov' && ovDown === e.target) softClose(); });
 
 /* ---------- bản vẽ: hạng mục, khổ giấy, hiển thị, in ---------- */
 function zonesAll() { return [...new Set([...S.plans.map(p => p.zone || '').filter(Boolean), ...cats()])]; }
@@ -1474,7 +1491,7 @@ function printDialog() {
     } catch (err) { busy(null); if (err && err.code === 'declined') return; console.error(err); toast('Chưa in được bản vẽ: ' + (err && err.message || ''), 'err'); }
   };
 }
-$('#ov2').addEventListener('click', e => { if (e.target.id === 'ov2' && $('#dlg2').querySelector('[data-ds],[data-pp]')) closeDlg2(); });
+$('#ov2').addEventListener('click', e => { if (e.target.id === 'ov2' && ovDown === e.target && $('#dlg2').querySelector('[data-ds],[data-pp]')) closeDlg2(); });
 
 W.__sht = {S, makePdf, buildReport, wrap, openEditor, saveEditor, setProject, render, tap, V};
 W.__shtCtx = {S, proj, repSel, units, ST, stt, prt, stc, fmtD, fmtT, overdue, planName, getImg, drawPin, coverDraw, mk, today, busy, DSP};
